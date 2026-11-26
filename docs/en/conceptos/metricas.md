@@ -65,7 +65,7 @@ A formula combines metrics and numbers. For example, add sector consumption when
 
 1. Open calculated metric creation from the metric list.
 2. Enter a name describing the result and choose its unit.
-3. Build the formula using the actual metric IDs. You can copy these from metric information in the selector.
+3. Build the formula using the actual metric IDs. You can copy these from metric information in the selector. See the [available operations](formulas.md).
 4. Set resolution, aggregation and interpolation, then inspect the preview.
 5. Save when the formula and selected period show the intended result.
 

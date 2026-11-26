@@ -17,6 +17,7 @@ nav:
   - Conceptos:
       - Introducción: conceptos/index.md
       - Métricas y fórmulas: conceptos/metricas.md
+      - Operaciones en fórmulas: conceptos/formulas.md
       - Selector de métricas: conceptos/selector.md
   - Análisis:
       - Visor de datos: analisis/visor-datos.md
@@ -29,6 +30,7 @@ nav:
   - Modelado:
       - Gemelos digitales: modelado/gemelos-digitales.md
       - Variables dinámicas en superposiciones: modelado/variables-dinamicas-en-superposiciones.md
+      - Controles de climatización: modelado/controles-de-climatizacion.md
   - Organización:
       - Activos: organizacion/activos.md
   - Configuración:

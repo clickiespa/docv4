@@ -1,12 +1,18 @@
 ---
 title: "Manual updates"
-version: "v4.2.4"
-last_updated: "2026-11-03"
+version: "v4.2.6"
+last_updated: "2026-11-26"
 owner: "Product"
 status: "stable"
 ---
 
 # Manual updates
+
+## 26 November 2026 · Digital twins and formulas
+
+- **Formula operations:** new reference of the metric references, operators, conditions and functions a calculated metric accepts, with examples, when a point has no data and what to do about each save message. [Formula operations](conceptos/formulas.md).
+- **Digital twins:** full guide to create, design, link to an asset and publish a twin, with every overlay type, variable settings, click details and an end-to-end example. [Digital twins](modelado/gemelos-digitales.md).
+- **Climate controls:** new guide to operate one or several thermostats from a twin, understand each result and use ClickieSmart. [Climate controls](modelado/controles-de-climatizacion.md).
 
 ## 3 November 2026 · API documentation
 

@@ -65,7 +65,7 @@ Una fórmula combina métricas y números. Por ejemplo, puedes sumar consumos de
 
 1. Abre la creación de una métrica calculada desde el listado.
 2. Escribe un nombre que describa el resultado y selecciona su unidad.
-3. Construye la fórmula con los ID reales de las métricas. El selector permite copiarlos desde la información de cada métrica.
+3. Construye la fórmula con los ID reales de las métricas. El selector permite copiarlos desde la información de cada métrica. Consulta las [operaciones disponibles](formulas.md).
 4. Ajusta resolución, agregación e interpolación y revisa la vista previa.
 5. Guarda cuando la fórmula y el período muestren el resultado esperado.
 

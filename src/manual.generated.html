@@ -31,6 +31,7 @@
       <div class="nav-sec-title">Conceptos</div>
       <a class="nav-item" href="#es-conceptos">Introducción</a>
       <a class="nav-item" href="#es-conceptos-metricas">Métricas y fórmulas</a>
+      <a class="nav-item" href="#es-conceptos-formulas">Operaciones en fórmulas</a>
       <a class="nav-item" href="#es-conceptos-selector">Selector de métricas</a>
     </div>
     <div class="nav-sec">
@@ -49,6 +50,7 @@
       <div class="nav-sec-title">Modelado</div>
       <a class="nav-item" href="#es-modelado-gemelos-digitales">Gemelos digitales</a>
       <a class="nav-item" href="#es-modelado-variables-dinamicas-en-superposiciones">Variables dinámicas en superposiciones</a>
+      <a class="nav-item" href="#es-modelado-controles-de-climatizacion">Controles de climatización</a>
     </div>
     <div class="nav-sec">
       <div class="nav-sec-title">Organización</div>
@@ -276,7 +278,7 @@
 <ol>
 <li>Abre la creación de una métrica calculada desde el listado.</li>
 <li>Escribe un nombre que describa el resultado y selecciona su unidad.</li>
-<li>Construye la fórmula con los ID reales de las métricas. El selector permite copiarlos desde la información de cada métrica.</li>
+<li>Construye la fórmula con los ID reales de las métricas. El selector permite copiarlos desde la información de cada métrica. Consulta las <a href="#es-conceptos-formulas">operaciones disponibles</a>.</li>
 <li>Ajusta resolución, agregación e interpolación y revisa la vista previa.</li>
 <li>Guarda cuando la fórmula y el período muestren el resultado esperado.</li>
 </ol>
@@ -287,6 +289,288 @@
 </ul>
 <p>Promediar porcentajes instantáneos y dividir totales del período puede dar resultados distintos. Elige según la pregunta que quieres responder. Si falta un dato necesario o el divisor es cero, el resultado puede quedar sin datos.</p>
 <p>Una fórmula añadida dentro del <a href="#es-conceptos-selector">selector</a> pertenece a esa selección. Para reutilizarla como una métrica del catálogo, créala desde <strong>Mis métricas</strong>.</p>
+</div>
+    </section>
+
+    <section class="section" id="es-conceptos-formulas" data-group="Conceptos" hidden>
+      <div class="sec-header">
+        <div class="sec-label">Conceptos</div>
+        <h1 tabindex="-1">Operaciones en fórmulas</h1>
+        <div class="article-version">Clickie v4.2.4</div>
+      </div>
+      <div class="prose"><p>Una fórmula calcula una métrica nueva a partir de otras métricas y números. Esta página reúne todo lo que puedes escribir en ella. Para crear la métrica calculada y elegir cómo se calcula, consulta <a href="#es-conceptos-metricas">Métricas y fórmulas</a>.</p>
+<p>La fórmula se aplica a cada punto de la serie: con resolución de 1 hora, se calcula una vez por hora con los valores de esa hora.</p>
+<h2 id="es-conceptos-formulas-referencias-a-metricas">Referencias a métricas</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Escribe</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@123</code></td>
+<td>El valor de la métrica con ID 123 en cada punto.</td>
+</tr>
+<tr>
+<td><code>@123[-1]</code></td>
+<td>El valor del punto anterior de esa métrica. <code>@123[-4]</code> es el de cuatro puntos antes.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>El ID aparece en la columna <strong>ID</strong> del listado de métricas y puede copiarse desde el <a href="#es-conceptos-selector">selector</a>.</li>
+<li>Los puntos anteriores se cuentan en la resolución de la fórmula: con resolución de 1 hora, <code>@123[-1]</code> es el valor de una hora antes. Al principio del período puede no haber punto anterior y el resultado queda sin datos.</li>
+<li>El modo <strong>Agrupar primero, calcular después</strong> no admite <code>[-n]</code>.</li>
+<li>Una fórmula puede usar otras métricas calculadas. Cada una se calcula primero y después se alinea con la resolución de la fórmula.</li>
+</ul>
+<h2 id="es-conceptos-formulas-numeros">Números</h2>
+<p>Escribe los decimales con punto, por ejemplo <code>0.5</code> o <code>.5</code>. También se admite la notación científica: <code>1.5e3</code> es 1500. No uses separador de miles ni unidades.</p>
+<h2 id="es-conceptos-formulas-operadores-aritmeticos">Operadores aritméticos</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Operación</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>+</code></td>
+<td>Suma</td>
+<td><code>@1 + @2</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Resta, o cambio de signo delante de un valor</td>
+<td><code>@1 - @2</code>, <code>-@1</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplicación</td>
+<td><code>@1 * 0.9</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>División</td>
+<td><code>@1 / 1000</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Resto de la división</td>
+<td><code>@1 % 60</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>La multiplicación, la división y el resto se resuelven antes que la suma y la resta: <code>2 + 3 * 4</code> da 14. Usa paréntesis para cambiar el orden: <code>(@1 + @2) / 2</code>.</p>
+<h2 id="es-conceptos-formulas-comparaciones-y-operadores-logicos">Comparaciones y operadores lógicos</h2>
+<p>Se usan para escribir la condición de una <a href="#es-conceptos-formulas-condiciones">fórmula condicional</a>.</p>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Se cumple cuando</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&gt;</code></td>
+<td>El primer valor es mayor</td>
+<td><code>@1 &gt; 28</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>El primer valor es menor</td>
+<td><code>@1 &lt; 18</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Es mayor o igual</td>
+<td><code>@1 &gt;= 28</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Es menor o igual</td>
+<td><code>@1 &lt;= 18</code></td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>Son iguales</td>
+<td><code>@1 == 0</code></td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>Se cumplen las dos condiciones</td>
+<td><code>@1 &gt; 0 &amp;&amp; @2 &gt; 0</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>No se cumple la condición</td>
+<td><code>!(@1 == 0)</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Para que baste con que se cumpla una de dos condiciones, únelas con <code>||</code>: <code>@1 &gt; 28 || @2 &gt; 28</code>.</p>
+
+<div class="infobox yellow"><p>La plataforma no acepta <code>!=</code>. Para comprobar que dos valores son distintos, usa <code>!(@1 == 5)</code> o invierte los resultados de la condición: <code>(@1 == 5) ? 0 : 1</code>.</p>
+</div>
+<h2 id="es-conceptos-formulas-condiciones">Condiciones</h2>
+<p>Una fórmula condicional elige un resultado según una condición:</p>
+<pre><code class="language-text">(condición) ? resultado_si_se_cumple : resultado_si_no
+</code></pre>
+<ul>
+<li><code>(@777 &gt; 5000) ? 5000 : @777</code> limita el valor a 5000.</li>
+<li><code>(@701 &gt; 28) ? 1 : 0</code> marca con 1 los puntos que superan 28. Con agregación <strong>suma</strong>, cuenta cuántos fueron.</li>
+<li><code>(@222 &gt; 1000) ? ((@333 &gt; 500) ? @333 : @444) : @555</code> anida una condición dentro de otra.</li>
+</ul>
+<p>Usa <code>false</code> como resultado para dejar el punto sin datos: <code>(@888 &gt; 0) ? @888 : false</code> descarta los valores negativos y los ceros. Es distinto de <code>0</code>, que guarda un valor.</p>
+<h2 id="es-conceptos-formulas-funciones">Funciones</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Función</th>
+<th>Resultado</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>abs(x)</code></td>
+<td>Valor absoluto</td>
+<td><code>abs(@1 - @2)</code></td>
+</tr>
+<tr>
+<td><code>pow(x, y)</code></td>
+<td><code>x</code> elevado a <code>y</code></td>
+<td><code>pow(@1, 2)</code></td>
+</tr>
+<tr>
+<td><code>sqrt(x)</code></td>
+<td>Raíz cuadrada</td>
+<td><code>sqrt(@1)</code></td>
+</tr>
+<tr>
+<td><code>exp(x)</code></td>
+<td><code>e</code> elevado a <code>x</code></td>
+<td><code>exp(@1)</code></td>
+</tr>
+<tr>
+<td><code>log(x)</code></td>
+<td>Logaritmo natural</td>
+<td><code>log(@1 + 1)</code></td>
+</tr>
+<tr>
+<td><code>log(x, b)</code></td>
+<td>Logaritmo en base <code>b</code></td>
+<td><code>log(@1 + 1, 10)</code></td>
+</tr>
+<tr>
+<td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td>
+<td>Seno, coseno y tangente, con <code>x</code> en radianes</td>
+<td><code>cos(deg2rad(@1))</code></td>
+</tr>
+<tr>
+<td><code>deg2rad(x)</code></td>
+<td>Convierte grados a radianes</td>
+<td><code>deg2rad(@1)</code></td>
+</tr>
+<tr>
+<td><code>rad2deg(x)</code></td>
+<td>Convierte radianes a grados</td>
+<td><code>rad2deg(@1)</code></td>
+</tr>
+<tr>
+<td><code>rand(min, max)</code></td>
+<td>Número aleatorio entre <code>min</code> y <code>max</code>; <code>rand()</code> da uno entre 0 y 1</td>
+<td><code>rand(1, 10)</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Escribe los nombres de las funciones en minúsculas. Puedes usar una función dentro de otra, por ejemplo <code>sqrt(pow(@1, 2) + pow(@2, 2))</code>. <code>rand</code> sólo sirve para pruebas: no depende de ninguna medición.</p>
+<p>La plataforma no admite <code>round</code>, <code>min</code> ni <code>max</code>. Para el menor de dos valores, escribe <code>(@1 &lt; @2) ? @1 : @2</code>; para el mayor, <code>(@1 &gt; @2) ? @1 : @2</code>. Para mostrar menos decimales, ajusta el formato del widget o de la variable que muestra la métrica.</p>
+<h2 id="es-conceptos-formulas-ejemplos">Ejemplos</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fórmula</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@111 - @111[-1]</code></td>
+<td>Consumo de cada intervalo a partir de un contador acumulado.</td>
+</tr>
+<tr>
+<td><code>(@222 + @333) / 2</code></td>
+<td>Promedio de dos medidores.</td>
+</tr>
+<tr>
+<td><code>@444 / 1000</code></td>
+<td>Convierte Wh a kWh.</td>
+</tr>
+<tr>
+<td><code>@555 * 100 / @556</code></td>
+<td>Porcentaje que representa un sector sobre el total.</td>
+</tr>
+<tr>
+<td><code>sqrt(pow(@601, 2) + pow(@602, 2))</code></td>
+<td>Potencia aparente (kVA) a partir de la potencia activa (kW) y la reactiva (kvar).</td>
+</tr>
+<tr>
+<td><code>(@1 &gt; 0 &amp;&amp; @2 &gt; 0) ? @1 / @2 : false</code></td>
+<td>Divide sólo cuando ambos valores son positivos.</td>
+</tr>
+<tr>
+<td><code>(@1 &gt; 0) ? log(@1) : false</code></td>
+<td>Logaritmo sólo de valores positivos.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="es-conceptos-formulas-cuando-un-punto-queda-sin-datos">Cuándo un punto queda sin datos</h2>
+<ul>
+<li><strong>Falta un valor.</strong> Si la fórmula sólo suma y resta, un valor faltante cuenta como 0. Con cualquier otra operación, el punto queda sin datos.</li>
+<li><strong>La operación no tiene resultado.</strong> Por ejemplo, una división por cero, la raíz de un número negativo o el logaritmo de 0 o de un número negativo.</li>
+<li><strong>La condición devuelve <code>false</code>.</strong></li>
+</ul>
+<p>Sin datos no significa cero: el punto no se guarda ni cuenta en sumas o promedios.</p>
+<h2 id="es-conceptos-formulas-mensajes-al-guardar">Mensajes al guardar</h2>
+<p>Al guardar, la plataforma prueba la fórmula con valores de ejemplo, incluido 0.</p>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Mensaje</th>
+<th>Qué hacer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Error de sintaxis</td>
+<td>Revisa caracteres no admitidos, un <code>=</code> suelto, <code>!=</code> o una referencia mal escrita, como <code>@123[-1d]</code>.</td>
+</tr>
+<tr>
+<td>Los paréntesis no están bien balanceados.</td>
+<td>Cada <code>(</code> necesita su <code>)</code>.</td>
+</tr>
+<tr>
+<td>La fórmula invoca funciones desconocidas.</td>
+<td>Usa sólo las funciones de la tabla, en minúsculas.</td>
+</tr>
+<tr>
+<td>La fórmula produce un resultado no válido.</td>
+<td>Con algún valor de prueba da infinito, como <code>log(@1)</code> con 0. Protégela con una condición: <code>(@1 &gt; 0) ? log(@1) : false</code>.</td>
+</tr>
+<tr>
+<td>La fórmula puede resultar en una división por cero.</td>
+<td>Es un aviso: puedes guardarla. Los puntos con divisor 0 quedarán sin datos.</td>
+</tr>
+<tr>
+<td>La fórmula es una constante.</td>
+<td>Es un aviso: la fórmula no usa ninguna métrica.</td>
+</tr>
+<tr>
+<td>El cálculo por período todavía no admite referencias con desplazamientos de tiempo.</td>
+<td>Quita los <code>[-n]</code> o usa el modo <strong>Calcular primero, agrupar después</strong>.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -988,65 +1272,394 @@
         <h1 tabindex="-1">Gemelos digitales</h1>
         <div class="article-version">Clickie v4.2.4</div>
       </div>
-      <div class="prose"><p>Un gemelo digital muestra mediciones sobre una imagen, plano o esquema. Sirve para ubicar un valor en el lugar o equipo al que pertenece.</p>
-<p>Abre <strong>Gemelos digitales</strong> y selecciona uno para consultarlo. El listado muestra nombre, estado de borrador y fecha de creación.</p>
-<h2 id="es-modelado-gemelos-digitales-controles-del-editor">Controles del editor</h2>
+      <div class="prose"><p>Un gemelo digital es un plano, foto o esquema de tu instalación con datos encima. Sirve para ver cada medición en el lugar o equipo al que pertenece y, en equipos compatibles, para operarlos desde ahí.</p>
+<p>Un gemelo se arma con tres piezas:</p>
+<ul>
+<li><strong>Imagen de fondo</strong>: el plano o esquema sobre el que trabajas.</li>
+<li><strong>Superposiciones</strong>: los elementos que colocas encima, como textos, punteros, botones, íconos con valores o controles de equipos.</li>
+<li><strong>Variables</strong>: los datos que muestran los textos, por ejemplo la temperatura actual de una sala.</li>
+</ul>
+<h2 id="es-modelado-gemelos-digitales-encontrar-un-gemelo">Encontrar un gemelo</h2>
+<p>Abre <strong>Gemelos digitales</strong> en el menú. El listado muestra la imagen, el nombre y la descripción de cada gemelo, si <strong>es borrador</strong> y cuándo se creó. El buscador encuentra gemelos por nombre, descripción o etiquetas, y el filtro <strong>Archivado</strong> muestra los archivados.</p>
+<p>Pulsa el nombre para consultarlo. El menú de cada fila ofrece, según tus permisos:</p>
 <ol>
-<li><strong>Recargar</strong>: vuelve a cargar la vista del editor.</li>
-<li><strong>Configuración</strong>: cambia nombre, descripción, imagen, dimensiones y ajuste a pantalla.</li>
-<li><strong>Nueva superposición</strong>: añade un elemento sobre el plano o la imagen.</li>
-<li><strong>Variables</strong>: define los datos que mostrarán las superposiciones y permite copiar su referencia.</li>
-<li><strong>Superposiciones</strong>: abre la lista de elementos para modificarlos.</li>
-<li><strong>Ver</strong>: abre el resultado de consulta en otra pestaña.</li>
-<li><strong>Publicar</strong>: hace disponible un gemelo que todavía está en borrador, según los accesos asignados.</li>
+<li><strong>Configuración</strong>: cambia nombre, descripción, etiquetas, imagen y tamaño.</li>
+<li><strong>Diseñar</strong>: abre el editor.</li>
+<li><strong>Info</strong>: muestra los datos del gemelo en una tabla que puedes copiar.</li>
 </ol>
-<p>Un borrador queda fuera del acceso general hasta publicarse. Las opciones para diseñar, modificar o archivar dependen de tus permisos.</p>
-<h2 id="es-modelado-gemelos-digitales-ejemplo-temperatura-sobre-el-plano-de-una-sala">Ejemplo: temperatura sobre el plano de una sala</h2>
+<p>También puedes llegar a un gemelo desde un <a href="#es-organizacion-activos">activo</a>. En la ficha del activo, <strong>Gemelos digitales del activo</strong> lista los gemelos vinculados y permite vincular otros o desvincularlos. Desvincular un gemelo no lo elimina.</p>
+<h2 id="es-modelado-gemelos-digitales-crear-un-gemelo">Crear un gemelo</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Nombre y descripción</div>
+              <div class="step-text">identifica el lugar, por ejemplo <strong>Sala de equipos</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Etiquetas</div>
+              <div class="step-text">añade palabras para encontrarlo con el buscador.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Imagen</div>
+              <div class="step-text">sube el plano o esquema que servirá de fondo.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Tamaño</div>
+              <div class="step-text">define el ancho y el alto en píxeles. Por defecto son 800 × 400. Usa la misma proporción que la imagen para que no se deforme.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Ajustar a la pantalla</div>
+              <div class="step-text">adapta el gemelo al espacio disponible al consultarlo.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">6</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Es borrador</div>
+              <div class="step-text">viene marcado. Déjalo así hasta terminar el diseño.</div>
+            </div>
+          </div>
+        </div>
+<p>Puedes cambiar estos datos después desde <strong>Configuración</strong>.</p>
+<h2 id="es-modelado-gemelos-digitales-disenar-un-gemelo">Diseñar un gemelo</h2>
+<p>Abre el gemelo con <strong>Diseñar</strong>. La barra superior tiene estos controles:</p>
 <ol>
-<li>Crea <strong>Sala de equipos</strong> y usa un plano simple como imagen.</li>
-<li>En <strong>Diseñar &gt; Variables</strong>, añade <code>temperatura_ambiente</code> y selecciona <strong>Temperatura ambiente</strong> como origen.</li>
-<li>Define el valor que quieres consultar y su formato numérico y unidad.</li>
-<li>Añade una superposición de texto junto al punto de medición e inserta la variable.</li>
-<li>Abre <strong>Ver</strong> y comprueba que el valor se entiende en su ubicación.</li>
-<li>Publica el gemelo cuando esté listo para compartirlo.</li>
+<li><strong>Recargar</strong>: vuelve a cargar el editor.</li>
+<li><strong>Configuración</strong> (engranaje): cambia los datos del gemelo.</li>
+<li><strong>Nueva superposición</strong>: añade un elemento.</li>
+<li><strong>Variables</strong>: crea y modifica variables, y copia su referencia para usarla en un texto.</li>
+<li><strong>Superposiciones</strong>: lista los elementos del gemelo para encontrarlos y modificarlos.</li>
+<li><strong>Ver</strong>: abre en otra pestaña el gemelo tal como lo verán los demás.</li>
+<li><strong>Publicar</strong>: sólo aparece en borradores. Hace disponible el gemelo según los accesos asignados.</li>
 </ol>
-<h2 id="es-modelado-gemelos-digitales-elegir-una-superposicion">Elegir una superposición</h2>
+<p>Al pasar el cursor por una superposición aparece su barra:</p>
+<ol>
+<li><strong>Mover</strong> (flechas): arrastra para cambiarla de lugar.</li>
+<li><strong>Configuración</strong> (engranaje): abre sus ajustes.</li>
+<li><strong>Detalle al pulsar</strong> (gráfico): asigna un widget que se abre al pulsarla. Consulta <a href="#es-modelado-gemelos-digitales-abrir-un-detalle-al-pulsar">Abrir un detalle al pulsar</a>.</li>
+<li><strong>Menú</strong>: <strong>Duplicar</strong> o <strong>Eliminar</strong>.</li>
+</ol>
+<p>Tira de los bordes para cambiar el tamaño (ancho mínimo de 50 px) y usa el control de giro para rotarla.</p>
+
+<div class="infobox"><p>El editor no consulta datos. Las variables aparecen como etiquetas y los valores como <code>n/d</code>. Revisa el resultado con <strong>Ver</strong>.</p>
+</div>
+<h2 id="es-modelado-gemelos-digitales-superposiciones">Superposiciones</h2>
+<p>Todas las superposiciones comparten estos ajustes:</p>
+<ul>
+<li><strong>Identificador</strong>: el nombre con el que la reconoces en las listas y en otras superposiciones, por ejemplo en el botón que la muestra.</li>
+<li><strong>Tipo de superposición</strong>: define qué es y qué ajustes propios tiene.</li>
+<li><strong>Visibilidad predeterminada</strong>: <em>se muestra por defecto</em> o <em>está oculto por defecto</em>. Una superposición oculta puede mostrarse con una <strong>Acción Clicable</strong>.</li>
+<li><strong>Contenedor</strong>: la coloca dentro de otra superposición. Se mueve y se muestra u oculta junto con ella.</li>
+</ul>
+<h3 id="es-modelado-gemelos-digitales-elegir-el-tipo">Elegir el tipo</h3>
 <div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
 <thead>
 <tr>
-<th>Elemento</th>
-<th>Uso habitual</th>
+<th>Tipo</th>
+<th>Para qué sirve</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Fondo</td>
-<td>Mostrar el plano o esquema de referencia.</td>
+<td>Capa de Fondo</td>
+<td>Añade otra imagen de fondo, por ejemplo una segunda planta.</td>
 </tr>
 <tr>
 <td>Contenedor</td>
-<td>Agrupar elementos relacionados.</td>
+<td>Agrupa elementos para moverlos, mostrarlos u ocultarlos juntos. Admite color o imagen de fondo, borde, sombra y desplazamiento interno.</td>
 </tr>
 <tr>
-<td>Texto enriquecido</td>
-<td>Mostrar nombres, valores y explicaciones breves.</td>
+<td>Texto Enriquecido</td>
+<td>Muestra nombres, valores de variables y explicaciones breves.</td>
 </tr>
 <tr>
 <td>Puntero</td>
-<td>Señalar un equipo o punto de medición.</td>
+<td>Marca un equipo o punto de medición.</td>
 </tr>
 <tr>
-<td>Acción clicable</td>
-<td>Abrir la acción o destino configurado al pulsar.</td>
+<td>Acción Clicable</td>
+<td>Botón, enlace o forma que muestra u oculta otras superposiciones.</td>
 </tr>
 <tr>
-<td>Control de equipo</td>
-<td>Operar un equipo compatible cuando la cuenta dispone de esa integración y permisos.</td>
+<td>Valores de Métricas</td>
+<td>Ícono pequeño que muestra el último valor de varias métricas al pasar el cursor.</td>
+</tr>
+<tr>
+<td>Control de Termostato</td>
+<td>Consulta y opera un termostato. Consulta <a href="#es-modelado-controles-de-climatizacion">Controles de climatización</a>.</td>
+</tr>
+<tr>
+<td>Control de Grupo de Termostatos</td>
+<td>Opera a la vez los termostatos del gemelo y activa ClickieSmart. Consulta <a href="#es-modelado-controles-de-climatizacion">Controles de climatización</a>.</td>
+</tr>
+<tr>
+<td>Control de Gateway y Control de PLC</td>
+<td>Controles técnicos que se configuran con identificadores del gateway o del PLC. Pide ayuda al equipo de Clickie para configurarlos.</td>
 </tr>
 </tbody></table>
 </div>
-<p>La <strong>visibilidad</strong> define si el elemento aparece inicialmente. Un <strong>contenedor superior</strong> permite colocar la superposición dentro de otro elemento.</p>
-<p>En termostatos compatibles, los controles pueden mostrar temperatura y humedad actuales, cambiar ajustes y bloquear el teclado. En grupos compatibles, <strong>ClickieSmart</strong> controla la climatización automática de los equipos del grupo. Usa estos controles sólo para operar los equipos que tengas asignados.</p>
-<p>Para cambiar el color de una lectura según su valor, consulta <a href="#es-modelado-variables-dinamicas-en-superposiciones">Variables dinámicas</a>.</p>
+<h3 id="es-modelado-gemelos-digitales-texto-enriquecido">Texto Enriquecido</h3>
+<ul>
+<li><strong>Contenido de la superposición</strong>: el texto que se muestra. Para incluir un dato, pega la referencia de una variable, por ejemplo <code>{{temperatura_ambiente}}</code>.</li>
+<li><strong>Contenido al pasar el cursor</strong>: un texto distinto que aparece en una ventana emergente al pasar el cursor.</li>
+<li><strong>Límites del contenido</strong>: <em>Recortar a la capa</em> oculta lo que sobresale del recuadro. <em>Permitir que sobresalga</em> lo deja visible, útil para etiquetas largas.</li>
+<li><strong>Estilo</strong>: fondo, borde, sombra y márgenes del recuadro.</li>
+<li><strong>Objetivo de Botón Puntero</strong>: superposiciones a las que se traza una línea al pasar el cursor por el texto.</li>
+</ul>
+<p>Para cambiar el color del texto según el valor, consulta <a href="#es-modelado-variables-dinamicas-en-superposiciones">Variables dinámicas</a>.</p>
+<h3 id="es-modelado-gemelos-digitales-puntero">Puntero</h3>
+<p>Elige <strong>Tamaño</strong> y <strong>Color</strong>. En <strong>Objetivo del Puntero</strong>, selecciona las superposiciones con las que se une: al pasar el cursor por el puntero se dibuja una línea hasta ellas. Úsalo para relacionar un punto del plano con el texto que lo describe.</p>
+<h3 id="es-modelado-gemelos-digitales-accion-clicable">Acción Clicable</h3>
+<ul>
+<li><strong>Texto</strong> e <strong>Ícono</strong>: lo que muestra.</li>
+<li><strong>Tipo de botón</strong>: enlace, botón o forma. <strong>Tamaño</strong> y <strong>Estilo</strong> cambian su aspecto.</li>
+<li><strong>Acción del botón</strong>: <em>alternar visibilidad</em>, <em>mostrar</em> u <em>ocultar</em> superposiciones.</li>
+<li><strong>Objetivo del Botón de Superposición</strong>: las superposiciones a las que se aplica la acción.</li>
+</ul>
+<p>Un uso habitual es un contenedor oculto por defecto con información ampliada y un botón <strong>Ver detalle</strong> que alterna su visibilidad.</p>
+<h3 id="es-modelado-gemelos-digitales-valores-de-metricas">Valores de Métricas</h3>
+<p>Muestra un ícono cuadrado. Al pasar el cursor, una ventana lista el título y, para cada métrica, su nombre, último valor y unidad.</p>
+<ul>
+<li><strong>Título</strong>, <strong>Ícono</strong> y <strong>Métricas</strong>: obligatorios. El formulario limita cuántas métricas puedes elegir.</li>
+<li><strong>Color del ícono</strong> y <strong>Color de fondo</strong>: opcionales.</li>
+</ul>
+<p>Al consultarlo:</p>
+<ul>
+<li>Se muestra el último valor registrado de cada métrica. La resolución y la agregación del selector no se aplican.</li>
+<li>Una métrica sin datos muestra <code>n/d</code>.</li>
+<li>El nombre de una métrica abre su ficha en otra pestaña si tienes permiso para ver métricas. Las fórmulas y las etiquetas no tienen ficha.</li>
+<li><strong>Copiar</strong> copia el título y una línea <code>nombre: valor unidad</code> por métrica.</li>
+<li>El ícono sólo abre un detalle si le asignas uno.</li>
+</ul>
+<h3 id="es-modelado-gemelos-digitales-abrir-un-detalle-al-pulsar">Abrir un detalle al pulsar</h3>
+<p>Cualquier superposición, salvo una Capa de Fondo, puede abrir un widget al pulsarla, por ejemplo la gráfica de temperatura de las últimas 24 horas.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Detalle al pulsar</div>
+              <div class="step-text">en el editor, pulsa el botón de gráfico de la superposición.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Widget</div>
+              <div class="step-text">elige el tipo y configúralo como en un <a href="#es-analisis-widgets">panel</a>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Guardar</div>
+              <div class="step-text">vuelve al editor.</div>
+            </div>
+          </div>
+        </div>
+<p>Al consultar el gemelo, pulsa la superposición para abrir el detalle. Para quitarlo, elige <strong>Sin acción</strong> y guarda. La superposición conserva su texto, posición y variables.</p>
+<h2 id="es-modelado-gemelos-digitales-variables">Variables</h2>
+<p>Una variable trae un dato para mostrarlo en los textos del gemelo. Créala desde <strong>Variables</strong>:</p>
+<ol>
+<li><strong>Nombre</strong>: la referencia que usarás en el texto. Usa un nombre corto y sin espacios, por ejemplo <code>temperatura_ambiente</code>.</li>
+<li><strong>Descripción</strong>: indica qué mide.</li>
+<li><strong>Origen de los datos</strong>: una <strong>métrica</strong>, una <strong>fórmula</strong> o una <strong>etiqueta</strong>. Con una etiqueta, <strong>Combinar tags con</strong> elige si se promedian o se suman las métricas que la comparten.</li>
+<li><strong>Tipo de extracción</strong>:<ul>
+<li><strong>Último Valor</strong>: la medición más reciente.</li>
+<li><strong>Valor desde intervalo</strong>: un valor calculado sobre un período, por ejemplo el consumo del día. Completa <strong>Intervalo</strong>, <strong>Agregado por</strong> (último, primero, máximo, mínimo, promedio o suma) y <strong>Desplazamiento del intervalo</strong>: <em>Actual hasta ahora</em> incluye el período en curso y <em>Último Cerrado</em> el último completo.</li>
+<li><strong>Valor desde Patrón de Tiempo</strong>: igual que el anterior, pero sólo con los datos que caen dentro de un patrón de tiempo, por ejemplo días laborables de 8:00 a 18:00.</li>
+</ul>
+</li>
+<li><strong>Resolución de cálculo</strong>: la granularidad de los datos que se usan. Aplica a fórmulas y etiquetas.</li>
+<li><strong>Formato numérico</strong> y <strong>Presentación de valores</strong>: decimales y posición de la unidad. Si la variable ya muestra la unidad, no vuelvas a escribirla en el texto.</li>
+</ol>
+<p>En la lista de variables, el botón de copiar pone la referencia <code>{{nombre}}</code> en el portapapeles para pegarla en un texto.</p>
+<p>Mientras el gemelo está abierto, los valores se actualizan solos. Las variables de último valor se actualizan cada minuto aproximadamente y las de intervalo al empezar el siguiente período. Si no hay datos, el valor se muestra como <code>n/a</code> y se vuelve a intentar al minuto.</p>
+<h2 id="es-modelado-gemelos-digitales-publicar">Publicar</h2>
+<p>Un borrador queda fuera del acceso general hasta publicarse. Cuando esté listo, pulsa <strong>Publicar</strong> en el editor. Las opciones para crear, modificar o eliminar gemelos dependen de tus permisos.</p>
+<h2 id="es-modelado-gemelos-digitales-ejemplo-sala-de-equipos">Ejemplo: Sala de equipos</h2>
+<p>En la <strong>Planta de demostración</strong>, la <strong>Sala de equipos</strong> del <strong>Edificio principal</strong> tiene un sensor de temperatura y un medidor de energía. Los nombres son ilustrativos; usa los de tu instalación.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Crear</div>
+              <div class="step-text">crea <strong>Sala de equipos</strong> con su plano como imagen y un tamaño con la misma proporción.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Variable</div>
+              <div class="step-text">en <strong>Variables</strong>, añade <code>temperatura_ambiente</code> con la métrica <strong>Temperatura ambiente</strong>, <strong>Último Valor</strong>, un decimal y unidad a la derecha.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Texto</div>
+              <div class="step-text">añade un <strong>Texto Enriquecido</strong> junto al sensor con <code>Temperatura: {{temperatura_ambiente}}</code>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Puntero</div>
+              <div class="step-text">añade un <strong>Puntero</strong> sobre el sensor y elige el texto como objetivo.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Valores de métricas</div>
+              <div class="step-text">añade <strong>Valores de Métricas</strong> sobre el tablero eléctrico con la potencia y la energía del medidor.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">6</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Detalle</div>
+              <div class="step-text">en el texto de temperatura, usa <strong>Detalle al pulsar</strong> para abrir la gráfica de las últimas 24 horas.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">7</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Revisar</div>
+              <div class="step-text">abre <strong>Ver</strong> y comprueba cada valor en su lugar.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">8</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Publicar</div>
+              <div class="step-text">publícalo cuando esté listo para compartirlo.</div>
+            </div>
+          </div>
+        </div>
+<h2 id="es-modelado-gemelos-digitales-si-algo-no-se-ve-como-esperabas">Si algo no se ve como esperabas</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Un texto muestra la referencia de la variable en lugar del valor.</td>
+<td>El nombre en el texto debe coincidir exactamente con el de la variable. Revisa el resultado con <strong>Ver</strong>, no en el editor.</td>
+</tr>
+<tr>
+<td>Un valor aparece como <code>n/a</code> o <code>n/d</code>.</td>
+<td>La métrica no tiene datos en el período elegido. Revísala en el <a href="#es-analisis-visor-datos">visor de datos</a>.</td>
+</tr>
+<tr>
+<td>La imagen se ve deformada.</td>
+<td>Ajusta el ancho y el alto del gemelo a la proporción de la imagen.</td>
+</tr>
+<tr>
+<td>Un elemento no aparece al consultar.</td>
+<td>Revisa su <strong>Visibilidad predeterminada</strong> y si está dentro de un contenedor oculto.</td>
+</tr>
+<tr>
+<td>Otra persona no ve el gemelo.</td>
+<td>Comprueba que esté publicado y que esa persona tenga acceso a gemelos digitales.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -1121,6 +1734,198 @@
 </code></pre>
 <p>Este ejemplo muestra el valor alto en rojo y negrita. También se admiten propiedades como <code>background-color</code>, <code>font-size</code> y <code>opacity</code>.</p>
 <p>En la vista de edición, la variable aparece como una etiqueta; el contenido guardado conserva la condición. Revisa el resultado con <strong>Ver</strong>. Una referencia a otra variable necesita que ésta tenga un valor disponible para poder compararse.</p>
+</div>
+    </section>
+
+    <section class="section" id="es-modelado-controles-de-climatizacion" data-group="Modelado" hidden>
+      <div class="sec-header">
+        <div class="sec-label">Modelado</div>
+        <h1 tabindex="-1">Controles de climatización</h1>
+        <div class="article-version">Clickie v4.2.4</div>
+      </div>
+      <div class="prose"><p>Un <a href="#es-modelado-gemelos-digitales">gemelo digital</a> puede consultar y operar termostatos compatibles. Hay dos superposiciones:</p>
+<ul>
+<li><strong>Control de Termostato</strong>: un termostato.</li>
+<li><strong>Control de Grupo de Termostatos</strong>: varios termostatos del gemelo a la vez, incluido el control automático ClickieSmart.</li>
+</ul>
+
+<div class="infobox yellow"><p>Los cambios llegan al equipo real. Usa estos controles sólo para operar los equipos que tengas asignados.</p>
+</div>
+<h2 id="es-modelado-controles-de-climatizacion-anadir-un-termostato">Añadir un termostato</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Nueva superposición</div>
+              <div class="step-text">en el editor del gemelo, elige el tipo <strong>Control de Termostato</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Equipo de clima</div>
+              <div class="step-text">elige el termostato. La lista muestra los equipos con lectura y control configurados en su gateway.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Título</div>
+              <div class="step-text">opcional. Si lo dejas vacío, se usa el nombre del equipo.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Guardar</div>
+              <div class="step-text">coloca el control sobre el equipo en el plano.</div>
+            </div>
+          </div>
+        </div>
+<p>Si un termostato no aparece en la lista, su gateway todavía no tiene la lectura y el control configurados. Pide ayuda al equipo de Clickie.</p>
+<h2 id="es-modelado-controles-de-climatizacion-consultar-y-cambiar-un-termostato">Consultar y cambiar un termostato</h2>
+<p>Al consultar el gemelo, pasa el cursor por el control para ver la temperatura y la humedad actuales. Púlsalo para abrir sus ajustes:</p>
+<ol>
+<li><strong>Encendido</strong>: enciende o apaga el equipo.</li>
+<li><strong>Temperatura programada</strong>: admite de 0 a 50 °C con un decimal. Un valor fuera de ese rango se ajusta al límite.</li>
+<li><strong>Modo</strong>: <strong>Frío</strong>, <strong>Calor</strong> o <strong>Ventilación</strong>. En equipos que eligen frío o calor por sí mismos, sólo puedes cambiar la ventilación.</li>
+<li><strong>Ventilador</strong>: <strong>Auto</strong>, <strong>Bajo</strong>, <strong>Medio</strong> o <strong>Alto</strong>.</li>
+<li><strong>Bloqueo de teclas</strong>: bloquea o libera el teclado del equipo.</li>
+</ol>
+<p>Sólo aparecen los ajustes que el equipo admite. Cada cambio queda pendiente hasta que pulsas <strong>Enviar</strong> y lo apruebas en <strong>Confirmar envío</strong>. Sólo se envían los ajustes que cambiaste.</p>
+<p>Si un dato no se pudo leer, un aviso lo indica una sola vez, por ejemplo “No se pudo leer: Ventilador.”, y el control correspondiente queda sin valor. Puedes cambiarlo igualmente.</p>
+<h3 id="es-modelado-controles-de-climatizacion-entender-el-resultado">Entender el resultado</h3>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aplicado</td>
+<td>El gateway confirmó el cambio.</td>
+</tr>
+<tr>
+<td>Sin confirmar</td>
+<td>El gateway no confirmó el cambio a tiempo. Puede haberse aplicado o no: revisa el estado del termostato antes de repetirlo.</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>El gateway rechazó la orden o no respondió. Comprueba su conexión e inténtalo de nuevo.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Cuando un cambio se confirma, todos los controles de ese termostato en el gemelo muestran el nuevo valor al instante.</p>
+<h2 id="es-modelado-controles-de-climatizacion-operar-varios-termostatos">Operar varios termostatos</h2>
+<p>El <strong>Control de Grupo de Termostatos</strong> sólo pide un título. Lista los <strong>Controles de Termostato</strong> visibles del mismo gemelo, con su nombre. Un termostato oculto por defecto no aparece en el grupo.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Seleccionar</div>
+              <div class="step-text">busca termostatos por nombre, márcalos o usa <strong>Seleccionar todos</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Configurar seleccionados</div>
+              <div class="step-text">cada ajuste empieza en <strong>Sin cambio</strong>. Elige sólo lo que quieres cambiar; pulsa de nuevo una opción elegida para descartarla.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Enviar</div>
+              <div class="step-text">el progreso muestra cuántos termostatos se enviaron.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Revisar</div>
+              <div class="step-text">el resultado muestra el estado de cada termostato o gateway.</div>
+            </div>
+          </div>
+        </div>
+<p>Además de los estados anteriores, el grupo puede mostrar <strong>Con aviso</strong>, cuando sólo una parte del cambio se confirmó, y <strong>Omitido</strong>, cuando el termostato está bajo ClickieSmart.</p>
+<h2 id="es-modelado-controles-de-climatizacion-clickiesmart">ClickieSmart</h2>
+<p>ClickieSmart ajusta automáticamente la climatización de los termostatos de un gateway. Se activa o desactiva desde el <strong>Control de Grupo de Termostatos</strong>, para todos los gateways de los termostatos del grupo. El indicador muestra cuántos gateways lo tienen activado, por ejemplo <strong>2/3 activados</strong>. Si no todos están igual, elige una acción para aplicarla a todos.</p>
+<p>Mientras ClickieSmart está activado en un gateway:</p>
+<ul>
+<li>Sus termostatos no pueden cambiarse a mano. El control lo indica y bloquea sus ajustes.</li>
+<li>El grupo no les envía cambios: aparecen como <strong>Omitido</strong> y <strong>Enviar</strong> se desactiva si todos los seleccionados están bajo ClickieSmart.</li>
+</ul>
+<p>Al desactivarlo, el gateway deja de ajustar los termostatos y descarta las tareas automáticas pendientes. El estado de ClickieSmart se actualiza cada minuto y al abrir un control. Si no se pudo confirmar, un aviso indica que un cambio manual podría ser sobrescrito.</p>
+<h2 id="es-modelado-controles-de-climatizacion-si-algo-no-funciona">Si algo no funciona</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>El termostato no aparece en <strong>Equipo de clima</strong>.</td>
+<td>Su gateway debe tener la lectura y el control configurados. Pide ayuda al equipo de Clickie.</td>
+</tr>
+<tr>
+<td>Falta un ajuste, por ejemplo el ventilador.</td>
+<td>El equipo no lo admite o su gateway no lo tiene configurado.</td>
+</tr>
+<tr>
+<td>Los ajustes están bloqueados.</td>
+<td>ClickieSmart controla ese termostato. Desactívalo desde el grupo si necesitas operarlo a mano.</td>
+</tr>
+<tr>
+<td>Un termostato no aparece en el grupo.</td>
+<td>Su control debe estar en el mismo gemelo y visible por defecto.</td>
+</tr>
+<tr>
+<td>El resultado dice <strong>Sin confirmar</strong>.</td>
+<td>Espera un momento, revisa el estado del termostato y repite el cambio sólo si no se aplicó.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -1628,7 +2433,13 @@
         <h1 tabindex="-1">Cambios del manual</h1>
         <div class="article-version">Clickie v4.2.4</div>
       </div>
-      <div class="prose"><h2 id="es-changelog-3-de-noviembre-de-2026-documentacion-de-la-api">3 de noviembre de 2026 · Documentación de la API</h2>
+      <div class="prose"><h2 id="es-changelog-26-de-noviembre-de-2026-gemelos-digitales-y-formulas">26 de noviembre de 2026 · Gemelos digitales y fórmulas</h2>
+<ul>
+<li><strong>Operaciones en fórmulas:</strong> nueva referencia con las referencias a métricas, operadores, condiciones y funciones que admite una métrica calculada, con ejemplos, los casos en que un punto queda sin datos y qué hacer ante cada mensaje al guardar. <a href="#es-conceptos-formulas">Operaciones en fórmulas</a>.</li>
+<li><strong>Gemelos digitales:</strong> guía completa para crear, diseñar, vincular a un activo y publicar un gemelo, con cada tipo de superposición, la configuración de variables, el detalle al pulsar y un ejemplo de principio a fin. <a href="#es-modelado-gemelos-digitales">Gemelos digitales</a>.</li>
+<li><strong>Controles de climatización:</strong> nueva guía para operar uno o varios termostatos desde un gemelo, entender el resultado de cada envío y usar ClickieSmart. <a href="#es-modelado-controles-de-climatizacion">Controles de climatización</a>.</li>
+</ul>
+<h2 id="es-changelog-3-de-noviembre-de-2026-documentacion-de-la-api">3 de noviembre de 2026 · Documentación de la API</h2>
 <p>Las consultas sobre la API remiten a su <a href="https://docs.api.clickie.io/">documentación oficial</a>. Esta guía se centra en el uso de la plataforma Clickie.</p>
 <h2 id="es-changelog-25-de-septiembre-de-2026-clickie-4-2-4">25 de septiembre de 2026 · Clickie 4.2.4</h2>
 <ul>
@@ -1688,6 +2499,7 @@
       <div class="nav-sec-title">Concepts</div>
       <a class="nav-item" href="#en-conceptos">Introduction</a>
       <a class="nav-item" href="#en-conceptos-metricas">Metrics and formulas</a>
+      <a class="nav-item" href="#en-conceptos-formulas">Formula operations</a>
       <a class="nav-item" href="#en-conceptos-selector">Metrics selector</a>
     </div>
     <div class="nav-sec">
@@ -1706,6 +2518,7 @@
       <div class="nav-sec-title">Modeling</div>
       <a class="nav-item" href="#en-modelado-gemelos-digitales">Digital twins</a>
       <a class="nav-item" href="#en-modelado-variables-dinamicas-en-superposiciones">Dynamic overlay variables</a>
+      <a class="nav-item" href="#en-modelado-controles-de-climatizacion">Climate controls</a>
     </div>
     <div class="nav-sec">
       <div class="nav-sec-title">Organization</div>
@@ -1933,7 +2746,7 @@
 <ol>
 <li>Open calculated metric creation from the metric list.</li>
 <li>Enter a name describing the result and choose its unit.</li>
-<li>Build the formula using the actual metric IDs. You can copy these from metric information in the selector.</li>
+<li>Build the formula using the actual metric IDs. You can copy these from metric information in the selector. See the <a href="#en-conceptos-formulas">available operations</a>.</li>
 <li>Set resolution, aggregation and interpolation, then inspect the preview.</li>
 <li>Save when the formula and selected period show the intended result.</li>
 </ol>
@@ -1944,6 +2757,288 @@
 </ul>
 <p>Averaging instantaneous percentages and dividing period totals can give different results. Choose the method that answers your question. If a required input is missing or the divisor is zero, the result may be unavailable.</p>
 <p>A formula added within the <a href="#en-conceptos-selector">selector</a> belongs to that selection. Create it from the metric list when you need a reusable catalog metric.</p>
+</div>
+    </section>
+
+    <section class="section" id="en-conceptos-formulas" data-group="Concepts" hidden>
+      <div class="sec-header">
+        <div class="sec-label">Concepts</div>
+        <h1 tabindex="-1">Formula operations</h1>
+        <div class="article-version">Clickie v4.2.4</div>
+      </div>
+      <div class="prose"><p>A formula calculates a new metric from other metrics and numbers. This page lists everything you can write in it. To create the calculated metric and choose how it is calculated, see <a href="#en-conceptos-metricas">Metrics and formulas</a>.</p>
+<p>The formula is applied to each point of the series: at a 1-hour resolution, it is calculated once per hour with that hour&#39;s values.</p>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-metric-references"></span><h2 id="en-conceptos-formulas-referencias-a-metricas">Metric references</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Write</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@123</code></td>
+<td>The value of the metric with ID 123 at each point.</td>
+</tr>
+<tr>
+<td><code>@123[-1]</code></td>
+<td>The value of that metric at the previous point. <code>@123[-4]</code> is the value four points earlier.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>The ID appears in the <strong>ID</strong> column of the metric list and can be copied from the <a href="#en-conceptos-selector">selector</a>.</li>
+<li>Previous points are counted at the formula&#39;s resolution: at a 1-hour resolution, <code>@123[-1]</code> is the value one hour earlier. At the start of the period there may be no previous point, and the result has no data.</li>
+<li><strong>Aggregate first, calculate afterwards</strong> mode does not accept <code>[-n]</code>.</li>
+<li>A formula can use other calculated metrics. Each one is calculated first and then aligned with the formula&#39;s resolution.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-numbers"></span><h2 id="en-conceptos-formulas-numeros">Numbers</h2>
+<p>Write decimals with a point, for example <code>0.5</code> or <code>.5</code>. Scientific notation is also accepted: <code>1.5e3</code> is 1500. Do not use thousands separators or units.</p>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-arithmetic-operators"></span><h2 id="en-conceptos-formulas-operadores-aritmeticos">Arithmetic operators</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Operation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>+</code></td>
+<td>Addition</td>
+<td><code>@1 + @2</code></td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Subtraction, or sign change before a value</td>
+<td><code>@1 - @2</code>, <code>-@1</code></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplication</td>
+<td><code>@1 * 0.9</code></td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>Division</td>
+<td><code>@1 / 1000</code></td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Remainder of a division</td>
+<td><code>@1 % 60</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Multiplication, division and remainder are solved before addition and subtraction: <code>2 + 3 * 4</code> gives 14. Use parentheses to change the order: <code>(@1 + @2) / 2</code>.</p>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-comparisons-and-logical-operators"></span><h2 id="en-conceptos-formulas-comparaciones-y-operadores-logicos">Comparisons and logical operators</h2>
+<p>They are used to write the condition of a <a href="#en-conceptos-formulas-conditions">conditional formula</a>.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>True when</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&gt;</code></td>
+<td>The first value is greater</td>
+<td><code>@1 &gt; 28</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>The first value is smaller</td>
+<td><code>@1 &lt; 18</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>It is greater or equal</td>
+<td><code>@1 &gt;= 28</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>It is smaller or equal</td>
+<td><code>@1 &lt;= 18</code></td>
+</tr>
+<tr>
+<td><code>==</code></td>
+<td>They are equal</td>
+<td><code>@1 == 0</code></td>
+</tr>
+<tr>
+<td><code>&amp;&amp;</code></td>
+<td>Both conditions are true</td>
+<td><code>@1 &gt; 0 &amp;&amp; @2 &gt; 0</code></td>
+</tr>
+<tr>
+<td><code>!</code></td>
+<td>The condition is not true</td>
+<td><code>!(@1 == 0)</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>When either of two conditions is enough, join them with <code>||</code>: <code>@1 &gt; 28 || @2 &gt; 28</code>.</p>
+
+<div class="infobox yellow"><p>The platform does not accept <code>!=</code>. To check that two values differ, use <code>!(@1 == 5)</code> or swap the condition&#39;s results: <code>(@1 == 5) ? 0 : 1</code>.</p>
+</div>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-conditions"></span><h2 id="en-conceptos-formulas-condiciones">Conditions</h2>
+<p>A conditional formula chooses a result based on a condition:</p>
+<pre><code class="language-text">(condition) ? result_if_true : result_if_false
+</code></pre>
+<ul>
+<li><code>(@777 &gt; 5000) ? 5000 : @777</code> caps the value at 5000.</li>
+<li><code>(@701 &gt; 28) ? 1 : 0</code> marks with 1 the points above 28. With <strong>sum</strong> aggregation, it counts them.</li>
+<li><code>(@222 &gt; 1000) ? ((@333 &gt; 500) ? @333 : @444) : @555</code> nests one condition inside another.</li>
+</ul>
+<p>Use <code>false</code> as a result to leave the point without data: <code>(@888 &gt; 0) ? @888 : false</code> discards negative values and zeros. It differs from <code>0</code>, which stores a value.</p>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-functions"></span><h2 id="en-conceptos-formulas-funciones">Functions</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Result</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>abs(x)</code></td>
+<td>Absolute value</td>
+<td><code>abs(@1 - @2)</code></td>
+</tr>
+<tr>
+<td><code>pow(x, y)</code></td>
+<td><code>x</code> raised to <code>y</code></td>
+<td><code>pow(@1, 2)</code></td>
+</tr>
+<tr>
+<td><code>sqrt(x)</code></td>
+<td>Square root</td>
+<td><code>sqrt(@1)</code></td>
+</tr>
+<tr>
+<td><code>exp(x)</code></td>
+<td><code>e</code> raised to <code>x</code></td>
+<td><code>exp(@1)</code></td>
+</tr>
+<tr>
+<td><code>log(x)</code></td>
+<td>Natural logarithm</td>
+<td><code>log(@1 + 1)</code></td>
+</tr>
+<tr>
+<td><code>log(x, b)</code></td>
+<td>Logarithm in base <code>b</code></td>
+<td><code>log(@1 + 1, 10)</code></td>
+</tr>
+<tr>
+<td><code>sin(x)</code>, <code>cos(x)</code>, <code>tan(x)</code></td>
+<td>Sine, cosine and tangent, with <code>x</code> in radians</td>
+<td><code>cos(deg2rad(@1))</code></td>
+</tr>
+<tr>
+<td><code>deg2rad(x)</code></td>
+<td>Converts degrees to radians</td>
+<td><code>deg2rad(@1)</code></td>
+</tr>
+<tr>
+<td><code>rad2deg(x)</code></td>
+<td>Converts radians to degrees</td>
+<td><code>rad2deg(@1)</code></td>
+</tr>
+<tr>
+<td><code>rand(min, max)</code></td>
+<td>Random number between <code>min</code> and <code>max</code>; <code>rand()</code> gives one between 0 and 1</td>
+<td><code>rand(1, 10)</code></td>
+</tr>
+</tbody></table>
+</div>
+<p>Write function names in lowercase. You can use a function inside another, for example <code>sqrt(pow(@1, 2) + pow(@2, 2))</code>. <code>rand</code> is only useful for tests: it does not depend on any measurement.</p>
+<p>The platform does not accept <code>round</code>, <code>min</code> or <code>max</code>. For the smaller of two values, write <code>(@1 &lt; @2) ? @1 : @2</code>; for the larger, <code>(@1 &gt; @2) ? @1 : @2</code>. To show fewer decimals, set the number format of the widget or variable that displays the metric.</p>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-examples"></span><h2 id="en-conceptos-formulas-ejemplos">Examples</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>@111 - @111[-1]</code></td>
+<td>Consumption of each interval from a cumulative counter.</td>
+</tr>
+<tr>
+<td><code>(@222 + @333) / 2</code></td>
+<td>Average of two meters.</td>
+</tr>
+<tr>
+<td><code>@444 / 1000</code></td>
+<td>Converts Wh to kWh.</td>
+</tr>
+<tr>
+<td><code>@555 * 100 / @556</code></td>
+<td>Share of a sector in the total, as a percentage.</td>
+</tr>
+<tr>
+<td><code>sqrt(pow(@601, 2) + pow(@602, 2))</code></td>
+<td>Apparent power (kVA) from active power (kW) and reactive power (kvar).</td>
+</tr>
+<tr>
+<td><code>(@1 &gt; 0 &amp;&amp; @2 &gt; 0) ? @1 / @2 : false</code></td>
+<td>Divides only when both values are positive.</td>
+</tr>
+<tr>
+<td><code>(@1 &gt; 0) ? log(@1) : false</code></td>
+<td>Logarithm of positive values only.</td>
+</tr>
+</tbody></table>
+</div>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-when-a-point-has-no-data"></span><h2 id="en-conceptos-formulas-cuando-un-punto-queda-sin-datos">When a point has no data</h2>
+<ul>
+<li><strong>A value is missing.</strong> If the formula only adds and subtracts, a missing value counts as 0. With any other operation, the point has no data.</li>
+<li><strong>The operation has no result.</strong> For example, a division by zero, the square root of a negative number or the logarithm of 0 or a negative number.</li>
+<li><strong>The condition returns <code>false</code>.</strong></li>
+</ul>
+<p>No data does not mean zero: the point is not stored and does not count in sums or averages.</p>
+<span class="heading-anchor-alias" id="en-conceptos-formulas-messages-when-saving"></span><h2 id="en-conceptos-formulas-mensajes-al-guardar">Messages when saving</h2>
+<p>When saving, the platform tests the formula with sample values, including 0.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Message</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sintaxis error</td>
+<td>Check for unsupported characters, a lone <code>=</code>, <code>!=</code> or a mistyped reference such as <code>@123[-1d]</code>.</td>
+</tr>
+<tr>
+<td>The parentheses are not well balanced.</td>
+<td>Each <code>(</code> needs its <code>)</code>.</td>
+</tr>
+<tr>
+<td>The formula invokes unknown functions.</td>
+<td>Use only the functions in the table, in lowercase.</td>
+</tr>
+<tr>
+<td>The formula produces an invalid result.</td>
+<td>Some test value gives infinity, such as <code>log(@1)</code> with 0. Guard it with a condition: <code>(@1 &gt; 0) ? log(@1) : false</code>.</td>
+</tr>
+<tr>
+<td>The formula may result in division by zero.</td>
+<td>It is a warning: you can save it. Points with a 0 divisor will have no data.</td>
+</tr>
+<tr>
+<td>The formula is a constant.</td>
+<td>It is a warning: the formula does not use any metric.</td>
+</tr>
+<tr>
+<td>Calculation by period does not yet support references with time offsets.</td>
+<td>Remove the <code>[-n]</code> references or use <strong>Calculate first, aggregate afterwards</strong> mode.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -2645,65 +3740,394 @@
         <h1 tabindex="-1">Digital twins</h1>
         <div class="article-version">Clickie v4.2.4</div>
       </div>
-      <div class="prose"><p>A digital twin displays measurements on an image, plan or diagram. It helps locate a value on the place or equipment it belongs to.</p>
-<p>Open <strong>Digital Twins</strong> and select one to view it. The list shows its name, draft status and creation date.</p>
-<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-editor-controls"></span><h2 id="en-modelado-gemelos-digitales-controles-del-editor">Editor controls</h2>
+      <div class="prose"><p>A digital twin is a plan, photo or diagram of your site with data on top. It shows each measurement on the place or equipment it belongs to and, for compatible equipment, lets you operate it from there.</p>
+<p>A twin has three parts:</p>
+<ul>
+<li><strong>Background image</strong>: the plan or diagram you work on.</li>
+<li><strong>Overlays</strong>: the elements you place on top, such as texts, pointers, buttons, icons with values or equipment controls.</li>
+<li><strong>Variables</strong>: the data shown in texts, for example the current temperature of a room.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-find-a-twin"></span><h2 id="en-modelado-gemelos-digitales-encontrar-un-gemelo">Find a twin</h2>
+<p>Open <strong>Digital Twins</strong> in the menu. The list shows each twin&#39;s image, name and description, whether it <strong>is draft</strong> and when it was created. The search box finds twins by name, description or tags, and the <strong>is archived</strong> filter shows archived twins.</p>
+<p>Click a name to view the twin. Each row&#39;s menu offers, depending on your permissions:</p>
 <ol>
-<li><strong>Reload</strong>: reload the editor view.</li>
-<li><strong>Settings</strong>: change the name, description, image, dimensions and fit-to-screen setting.</li>
-<li><strong>New overlay</strong>: add an element over the plan or image.</li>
-<li><strong>Variables</strong>: define the data displayed by overlays and copy a variable reference.</li>
-<li><strong>Overlays</strong>: open the list of elements to edit them.</li>
-<li><strong>View</strong>: open the viewing result in another tab.</li>
-<li><strong>Publish</strong>: make a draft twin available according to its assigned access.</li>
+<li><strong>Settings</strong>: change the name, description, tags, image and size.</li>
+<li><strong>Design</strong>: open the editor.</li>
+<li><strong>Info</strong>: show the twin&#39;s details in a table you can copy.</li>
 </ol>
-<p>Drafts stay outside general access until published. Design, edit and archive options depend on your permissions.</p>
-<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-example-temperature-on-a-room-plan"></span><h2 id="en-modelado-gemelos-digitales-ejemplo-temperatura-sobre-el-plano-de-una-sala">Example: temperature on a room plan</h2>
+<p>You can also reach a twin from an <a href="#en-organizacion-activos">asset</a>. On the asset page, <strong>Asset Digital Twins</strong> lists the linked twins and lets you link or unlink others. Unlinking a twin does not delete it.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-create-a-twin"></span><h2 id="en-modelado-gemelos-digitales-crear-un-gemelo">Create a twin</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Name and description</div>
+              <div class="step-text">identify the place, for example <strong>Sala de equipos</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Tags</div>
+              <div class="step-text">add words to find it with the search box.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Image</div>
+              <div class="step-text">upload the plan or diagram used as the background.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Size</div>
+              <div class="step-text">set the width and height in pixels. The default is 800 × 400. Use the image&#39;s proportions so it is not distorted.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Fit to screen</div>
+              <div class="step-text">adapts the twin to the available space when viewing it.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">6</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Is draft</div>
+              <div class="step-text">checked by default. Leave it checked until the design is finished.</div>
+            </div>
+          </div>
+        </div>
+<p>You can change these details later from <strong>Settings</strong>.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-design-a-twin"></span><h2 id="en-modelado-gemelos-digitales-disenar-un-gemelo">Design a twin</h2>
+<p>Open the twin with <strong>Design</strong>. The top bar has these controls:</p>
 <ol>
-<li>Create <strong>Sala de equipos</strong> and use a simple plan as its image.</li>
-<li>In <strong>Design &gt; Variables</strong>, add <code>temperatura_ambiente</code> and select <strong>Temperatura ambiente</strong> as the source.</li>
-<li>Set the value you want to read and its numeric format and unit.</li>
-<li>Add a text overlay beside the measurement point and insert the variable.</li>
-<li>Open <strong>View</strong> and check that the value is clear in its location.</li>
-<li>Publish the twin when it is ready to share.</li>
+<li><strong>Reload</strong>: reload the editor.</li>
+<li><strong>Settings</strong> (gear): change the twin&#39;s details.</li>
+<li><strong>New overlay</strong>: add an element.</li>
+<li><strong>Variables</strong>: create and edit variables, and copy their reference to use it in a text.</li>
+<li><strong>Overlays</strong>: list the twin&#39;s elements to find and edit them.</li>
+<li><strong>View</strong>: open the twin in another tab as others will see it.</li>
+<li><strong>Publish</strong>: only shown on drafts. Makes the twin available according to its assigned access.</li>
 </ol>
-<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-choose-an-overlay"></span><h2 id="en-modelado-gemelos-digitales-elegir-una-superposicion">Choose an overlay</h2>
+<p>Hovering over an overlay shows its toolbar:</p>
+<ol>
+<li><strong>Move</strong> (arrows): drag to reposition it.</li>
+<li><strong>Settings</strong> (gear): open its settings.</li>
+<li><strong>Click action</strong> (chart): assign a widget that opens when it is clicked. See <a href="#en-modelado-gemelos-digitales-open-a-detail-on-click">Open a detail on click</a>.</li>
+<li><strong>Menu</strong>: <strong>Duplicate</strong> or <strong>Delete</strong>.</li>
+</ol>
+<p>Drag its edges to resize it (minimum width 50 px) and use the rotation handle to rotate it.</p>
+
+<div class="infobox"><p>The editor does not request data. Variables appear as tags and values as <code>n/d</code>. Check the result with <strong>View</strong>.</p>
+</div>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-overlays"></span><h2 id="en-modelado-gemelos-digitales-superposiciones">Overlays</h2>
+<p>Every overlay has these settings:</p>
+<ul>
+<li><strong>Identifier</strong>: the name used to recognize it in lists and in other overlays, for example in the button that shows it.</li>
+<li><strong>Overlay type</strong>: defines what it is and which settings it has.</li>
+<li><strong>Default visibility</strong>: <em>is shown by default</em> or <em>is hidden by default</em>. A hidden overlay can be shown with a <strong>Clickable Action</strong>.</li>
+<li><strong>Container</strong>: places it inside another overlay. It moves and is shown or hidden together with it.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-choose-the-type"></span><h3 id="en-modelado-gemelos-digitales-elegir-el-tipo">Choose the type</h3>
 <div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
 <thead>
 <tr>
-<th>Element</th>
-<th>Typical use</th>
+<th>Type</th>
+<th>Use</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>Background</td>
-<td>Show the reference plan or diagram.</td>
+<td>Background Layer</td>
+<td>Add another background image, for example a second floor.</td>
 </tr>
 <tr>
 <td>Container</td>
-<td>Group related elements.</td>
+<td>Group elements to move, show or hide them together. Supports a background color or image, border, shadow and padding.</td>
 </tr>
 <tr>
-<td>Rich text</td>
-<td>Display names, values and short explanations.</td>
+<td>Rich Text</td>
+<td>Show names, variable values and short explanations.</td>
 </tr>
 <tr>
 <td>Pointer</td>
 <td>Mark equipment or a measurement point.</td>
 </tr>
 <tr>
-<td>Clickable action</td>
-<td>Open the configured action or destination when clicked.</td>
+<td>Clickable Action</td>
+<td>Button, link or shape that shows or hides other overlays.</td>
 </tr>
 <tr>
-<td>Equipment control</td>
-<td>Operate compatible equipment when the account has the required integration and permissions.</td>
+<td>Metric Values</td>
+<td>Small icon that shows the latest value of several metrics on hover.</td>
+</tr>
+<tr>
+<td>Thermostat Controller</td>
+<td>Read and operate a thermostat. See <a href="#en-modelado-controles-de-climatizacion">Climate controls</a>.</td>
+</tr>
+<tr>
+<td>Thermostat Group Controller</td>
+<td>Operate the twin&#39;s thermostats together and switch ClickieSmart. See <a href="#en-modelado-controles-de-climatizacion">Climate controls</a>.</td>
+</tr>
+<tr>
+<td>Gateway Controller and PLC Controller</td>
+<td>Technical controls configured with gateway or PLC identifiers. Ask the Clickie team for help setting them up.</td>
 </tr>
 </tbody></table>
 </div>
-<p><strong>Visibility</strong> defines whether the element appears initially. A <strong>parent container</strong> places the overlay inside another element.</p>
-<p>For compatible thermostats, controls can show current temperature and humidity, change settings and lock the keypad. In compatible groups, <strong>ClickieSmart</strong> controls automatic climate management across the group&#39;s equipment. Use these controls only for equipment assigned to you.</p>
-<p>To change a reading&#39;s color based on its value, see <a href="#en-modelado-variables-dinamicas-en-superposiciones">Dynamic variables</a>.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-rich-text"></span><h3 id="en-modelado-gemelos-digitales-texto-enriquecido">Rich Text</h3>
+<ul>
+<li><strong>Overlay Content</strong>: the text shown. To include data, paste a variable reference, for example <code>{{temperatura_ambiente}}</code>.</li>
+<li><strong>Hover content</strong>: a different text shown in a popover on hover.</li>
+<li><strong>Content bounds</strong>: <em>Clip to layer</em> hides what extends beyond the box. <em>Allow overflow</em> keeps it visible, useful for long labels.</li>
+<li><strong>Overlay Style</strong>: background, border, shadow and padding of the box.</li>
+<li><strong>Button Pointers Target</strong>: overlays a line is drawn to when hovering over the text.</li>
+</ul>
+<p>To change the text color based on the value, see <a href="#en-modelado-variables-dinamicas-en-superposiciones">Dynamic variables</a>.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-pointer"></span><h3 id="en-modelado-gemelos-digitales-puntero">Pointer</h3>
+<p>Choose <strong>Pointer Size</strong> and <strong>Pointer Color</strong>. In <strong>Pointer Target</strong>, select the overlays it connects to: hovering over the pointer draws a line to them. Use it to relate a point on the plan to the text that describes it.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-clickable-action"></span><h3 id="en-modelado-gemelos-digitales-accion-clicable">Clickable Action</h3>
+<ul>
+<li><strong>Text</strong> and <strong>Button Icon</strong>: what it shows.</li>
+<li><strong>Button Type</strong>: link, button or shape. <strong>Button Size</strong> and <strong>Button Style</strong> change its appearance.</li>
+<li><strong>Button Action</strong>: <em>toggle</em>, <em>show</em> or <em>hide</em> overlays.</li>
+<li><strong>Button Target Overlay</strong>: the overlays the action applies to.</li>
+</ul>
+<p>A common use is a container hidden by default with more information and a <strong>See details</strong> button that toggles it.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-metric-values"></span><h3 id="en-modelado-gemelos-digitales-valores-de-metricas">Metric Values</h3>
+<p>Shows a square icon. On hover, a popover lists the title and, for each metric, its name, latest value and unit.</p>
+<ul>
+<li><strong>Title</strong>, <strong>Icon</strong> and <strong>Metrics</strong>: required. The form limits how many metrics you can choose.</li>
+<li><strong>Icon color</strong> and <strong>Background Color</strong>: optional.</li>
+</ul>
+<p>When viewing it:</p>
+<ul>
+<li>The latest recorded value of each metric is shown. The selector&#39;s resolution and aggregation do not apply.</li>
+<li>A metric without data shows <code>n/d</code>.</li>
+<li>A metric&#39;s name opens its page in a new tab if you can view metrics. Formulas and tags have no page.</li>
+<li><strong>Copy</strong> copies the title and one <code>name: value unit</code> line per metric.</li>
+<li>The icon only opens a detail if you assign one.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-open-a-detail-on-click"></span><h3 id="en-modelado-gemelos-digitales-abrir-un-detalle-al-pulsar">Open a detail on click</h3>
+<p>Any overlay except a Background Layer can open a widget when clicked, for example the temperature chart for the last 24 hours.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Click action</div>
+              <div class="step-text">in the editor, click the overlay&#39;s chart button.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Widget</div>
+              <div class="step-text">choose its type and configure it as in a <a href="#en-analisis-widgets">dashboard</a>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Save</div>
+              <div class="step-text">return to the editor.</div>
+            </div>
+          </div>
+        </div>
+<p>When viewing the twin, click the overlay to open the detail. To remove it, choose <strong>No action</strong> and save. The overlay keeps its text, position and variables.</p>
+<h2 id="en-modelado-gemelos-digitales-variables">Variables</h2>
+<p>A variable brings data to show in the twin&#39;s texts. Create it from <strong>Variables</strong>:</p>
+<ol>
+<li><strong>Name</strong>: the reference used in the text. Use a short name without spaces, for example <code>temperatura_ambiente</code>.</li>
+<li><strong>Description</strong>: say what it measures.</li>
+<li><strong>Data Origin</strong>: a <strong>metric</strong>, a <strong>formula</strong> or a <strong>tag</strong>. With a tag, <strong>Merge Tags By</strong> chooses whether the metrics sharing it are averaged or added.</li>
+<li><strong>Fetch Type</strong>:<ul>
+<li><strong>Last Value</strong>: the most recent measurement.</li>
+<li><strong>Value from interval</strong>: a value calculated over a period, for example the day&#39;s consumption. Fill in <strong>Interval</strong>, <strong>Aggregated By</strong> (last, first, maximum, minimum, average or sum) and <strong>Interval Offset</strong>: <em>Current to now</em> includes the current period and <em>Latest Closed</em> the last complete one.</li>
+<li><strong>Value from Time Pattern</strong>: like the previous one, but only with data inside a time pattern, for example weekdays from 8:00 to 18:00.</li>
+</ul>
+</li>
+<li><strong>Calculation Resolution</strong>: the granularity of the data used. Applies to formulas and tags.</li>
+<li><strong>Number Format</strong> and <strong>Value Presentation</strong>: decimals and unit position. If the variable already shows the unit, do not type it again in the text.</li>
+</ol>
+<p>In the variable list, the copy button puts the <code>{{name}}</code> reference on the clipboard so you can paste it into a text.</p>
+<p>While the twin is open, values refresh on their own. Last-value variables refresh about every minute and interval variables when the next period starts. Without data, the value shows <code>n/a</code> and is retried after a minute.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-publish"></span><h2 id="en-modelado-gemelos-digitales-publicar">Publish</h2>
+<p>A draft stays outside general access until it is published. When it is ready, click <strong>Publish</strong> in the editor. Options to create, edit or delete twins depend on your permissions.</p>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-example-sala-de-equipos"></span><h2 id="en-modelado-gemelos-digitales-ejemplo-sala-de-equipos">Example: Sala de equipos</h2>
+<p>At <strong>Planta de demostración</strong>, the <strong>Sala de equipos</strong> in <strong>Edificio principal</strong> has a temperature sensor and an energy meter. The names are illustrative; use your own.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Create</div>
+              <div class="step-text">create <strong>Sala de equipos</strong> with its plan as the image and a size with the same proportions.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Variable</div>
+              <div class="step-text">in <strong>Variables</strong>, add <code>temperatura_ambiente</code> with the <strong>Temperatura ambiente</strong> metric, <strong>Last Value</strong>, one decimal and the unit on the right.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Text</div>
+              <div class="step-text">add a <strong>Rich Text</strong> next to the sensor with <code>Temperature: {{temperatura_ambiente}}</code>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Pointer</div>
+              <div class="step-text">add a <strong>Pointer</strong> on the sensor and choose the text as its target.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Metric values</div>
+              <div class="step-text">add <strong>Metric Values</strong> on the electrical panel with the meter&#39;s power and energy.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">6</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Detail</div>
+              <div class="step-text">on the temperature text, use <strong>Click action</strong> to open the chart for the last 24 hours.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">7</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Check</div>
+              <div class="step-text">open <strong>View</strong> and check each value in its place.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">8</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Publish</div>
+              <div class="step-text">publish it when it is ready to share.</div>
+            </div>
+          </div>
+        </div>
+<span class="heading-anchor-alias" id="en-modelado-gemelos-digitales-if-something-does-not-look-right"></span><h2 id="en-modelado-gemelos-digitales-si-algo-no-se-ve-como-esperabas">If something does not look right</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A text shows the variable reference instead of the value.</td>
+<td>The name in the text must match the variable&#39;s name exactly. Check the result with <strong>View</strong>, not in the editor.</td>
+</tr>
+<tr>
+<td>A value shows <code>n/a</code> or <code>n/d</code>.</td>
+<td>The metric has no data in the chosen period. Check it in the <a href="#en-analisis-visor-datos">data viewer</a>.</td>
+</tr>
+<tr>
+<td>The image looks distorted.</td>
+<td>Set the twin&#39;s width and height to the image&#39;s proportions.</td>
+</tr>
+<tr>
+<td>An element does not appear when viewing.</td>
+<td>Check its <strong>Default visibility</strong> and whether it is inside a hidden container.</td>
+</tr>
+<tr>
+<td>Someone else cannot see the twin.</td>
+<td>Check that it is published and that the person has access to digital twins.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -2778,6 +4202,198 @@
 </code></pre>
 <p>This example displays a high value in red and bold. Properties such as <code>background-color</code>, <code>font-size</code> and <code>opacity</code> are also supported.</p>
 <p>In the editing view, the variable appears as a badge; the saved content keeps its condition. Check the result with <strong>View</strong>. A reference to another variable needs an available value before it can be compared.</p>
+</div>
+    </section>
+
+    <section class="section" id="en-modelado-controles-de-climatizacion" data-group="Modeling" hidden>
+      <div class="sec-header">
+        <div class="sec-label">Modeling</div>
+        <h1 tabindex="-1">Climate controls</h1>
+        <div class="article-version">Clickie v4.2.4</div>
+      </div>
+      <div class="prose"><p>A <a href="#en-modelado-gemelos-digitales">digital twin</a> can read and operate compatible thermostats. There are two overlays:</p>
+<ul>
+<li><strong>Thermostat Controller</strong>: one thermostat.</li>
+<li><strong>Thermostat Group Controller</strong>: several thermostats of the twin at once, including ClickieSmart automatic control.</li>
+</ul>
+
+<div class="infobox yellow"><p>Changes reach the real equipment. Use these controls only for equipment assigned to you.</p>
+</div>
+<span class="heading-anchor-alias" id="en-modelado-controles-de-climatizacion-add-a-thermostat"></span><h2 id="en-modelado-controles-de-climatizacion-anadir-un-termostato">Add a thermostat</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">New overlay</div>
+              <div class="step-text">in the twin&#39;s editor, choose the <strong>Thermostat Controller</strong> type.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Climate equipment</div>
+              <div class="step-text">choose the thermostat. The list shows equipment with reading and control configured on its gateway.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Title</div>
+              <div class="step-text">optional. If left empty, the equipment name is used.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Save</div>
+              <div class="step-text">place the control on the equipment in the plan.</div>
+            </div>
+          </div>
+        </div>
+<p>If a thermostat is not listed, its gateway does not have reading and control configured yet. Ask the Clickie team for help.</p>
+<span class="heading-anchor-alias" id="en-modelado-controles-de-climatizacion-read-and-change-a-thermostat"></span><h2 id="en-modelado-controles-de-climatizacion-consultar-y-cambiar-un-termostato">Read and change a thermostat</h2>
+<p>When viewing the twin, hover over the control to see the current temperature and humidity. Click it to open its settings:</p>
+<ol>
+<li><strong>Power</strong>: turn the equipment on or off.</li>
+<li><strong>Scheduled temperature</strong>: accepts 0 to 50 °C with one decimal. A value outside that range is set to the limit.</li>
+<li><strong>Mode</strong>: <strong>Cold</strong>, <strong>Heat</strong> or <strong>Vent</strong>. On equipment that chooses cold or heat by itself, you can only change vent.</li>
+<li><strong>Fan</strong>: <strong>Auto</strong>, <strong>Low</strong>, <strong>Medium</strong> or <strong>High</strong>.</li>
+<li><strong>Key lock</strong>: lock or unlock the equipment&#39;s keypad.</li>
+</ol>
+<p>Only the settings the equipment supports are shown. Each change stays pending until you click <strong>Send</strong> and approve it in <strong>Confirm submission</strong>. Only the settings you changed are sent.</p>
+<p>If a value could not be read, a notice says so once, for example “Could not read: Fan.”, and that control shows no value. You can still change it.</p>
+<span class="heading-anchor-alias" id="en-modelado-controles-de-climatizacion-understand-the-result"></span><h3 id="en-modelado-controles-de-climatizacion-entender-el-resultado">Understand the result</h3>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Applied</td>
+<td>The gateway confirmed the change.</td>
+</tr>
+<tr>
+<td>Unconfirmed</td>
+<td>The gateway did not confirm the change in time. It may or may not have been applied: check the thermostat before repeating it.</td>
+</tr>
+<tr>
+<td>Error</td>
+<td>The gateway rejected the command or did not answer. Check its connection and try again.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Once a change is confirmed, every control of that thermostat in the twin shows the new value right away.</p>
+<span class="heading-anchor-alias" id="en-modelado-controles-de-climatizacion-operate-several-thermostats"></span><h2 id="en-modelado-controles-de-climatizacion-operar-varios-termostatos">Operate several thermostats</h2>
+<p>The <strong>Thermostat Group Controller</strong> only asks for a title. It lists the visible <strong>Thermostat Controllers</strong> of the same twin by name. A thermostat hidden by default is not listed in the group.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Select</div>
+              <div class="step-text">search thermostats by name, check them or use <strong>Select all</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Configure selected</div>
+              <div class="step-text">every setting starts at <strong>No change</strong>. Choose only what you want to change; click a selected option again to clear it.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Send</div>
+              <div class="step-text">the progress shows how many thermostats were sent.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Review</div>
+              <div class="step-text">the result shows the status of each thermostat or gateway.</div>
+            </div>
+          </div>
+        </div>
+<p>Besides the statuses above, the group can show <strong>With warning</strong>, when only part of the change was confirmed, and <strong>Skipped</strong>, when the thermostat is under ClickieSmart.</p>
+<h2 id="en-modelado-controles-de-climatizacion-clickiesmart">ClickieSmart</h2>
+<p>ClickieSmart adjusts the climate of a gateway&#39;s thermostats automatically. It is switched on or off from the <strong>Thermostat Group Controller</strong>, for every gateway of the group&#39;s thermostats. The indicator shows how many gateways have it enabled, for example <strong>2/3 enabled</strong>. If they differ, choose an action to apply to all of them.</p>
+<p>While ClickieSmart is enabled on a gateway:</p>
+<ul>
+<li>Its thermostats cannot be changed manually. The control says so and locks its settings.</li>
+<li>The group sends them no changes: they show as <strong>Skipped</strong>, and <strong>Send</strong> is disabled when every selected thermostat is under ClickieSmart.</li>
+</ul>
+<p>When it is switched off, the gateway stops adjusting the thermostats and discards pending automatic tasks. The ClickieSmart state refreshes every minute and when a control opens. If it could not be confirmed, a notice warns that a manual change could be overridden.</p>
+<span class="heading-anchor-alias" id="en-modelado-controles-de-climatizacion-if-something-does-not-work"></span><h2 id="en-modelado-controles-de-climatizacion-si-algo-no-funciona">If something does not work</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The thermostat is not listed in <strong>Climate equipment</strong>.</td>
+<td>Its gateway needs reading and control configured. Ask the Clickie team for help.</td>
+</tr>
+<tr>
+<td>A setting is missing, for example the fan.</td>
+<td>The equipment does not support it or its gateway does not have it configured.</td>
+</tr>
+<tr>
+<td>The settings are locked.</td>
+<td>ClickieSmart controls that thermostat. Switch it off from the group if you need to operate it manually.</td>
+</tr>
+<tr>
+<td>A thermostat is not listed in the group.</td>
+<td>Its control must be in the same twin and shown by default.</td>
+</tr>
+<tr>
+<td>The result says <strong>Unconfirmed</strong>.</td>
+<td>Wait a moment, check the thermostat and repeat the change only if it was not applied.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -3285,7 +4901,13 @@
         <h1 tabindex="-1">Manual updates</h1>
         <div class="article-version">Clickie v4.2.4</div>
       </div>
-      <div class="prose"><span class="heading-anchor-alias" id="en-changelog-3-november-2026-api-documentation"></span><h2 id="en-changelog-3-de-noviembre-de-2026-documentacion-de-la-api">3 November 2026 · API documentation</h2>
+      <div class="prose"><span class="heading-anchor-alias" id="en-changelog-26-november-2026-digital-twins-and-formulas"></span><h2 id="en-changelog-26-de-noviembre-de-2026-gemelos-digitales-y-formulas">26 November 2026 · Digital twins and formulas</h2>
+<ul>
+<li><strong>Formula operations:</strong> new reference of the metric references, operators, conditions and functions a calculated metric accepts, with examples, when a point has no data and what to do about each save message. <a href="#en-conceptos-formulas">Formula operations</a>.</li>
+<li><strong>Digital twins:</strong> full guide to create, design, link to an asset and publish a twin, with every overlay type, variable settings, click details and an end-to-end example. <a href="#en-modelado-gemelos-digitales">Digital twins</a>.</li>
+<li><strong>Climate controls:</strong> new guide to operate one or several thermostats from a twin, understand each result and use ClickieSmart. <a href="#en-modelado-controles-de-climatizacion">Climate controls</a>.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-changelog-3-november-2026-api-documentation"></span><h2 id="en-changelog-3-de-noviembre-de-2026-documentacion-de-la-api">3 November 2026 · API documentation</h2>
 <p>API information is available in the <a href="https://docs.api.clickie.io/">official API documentation</a>. This guide focuses on using the Clickie platform.</p>
 <span class="heading-anchor-alias" id="en-changelog-25-september-2026-clickie-4-2-4"></span><h2 id="en-changelog-25-de-septiembre-de-2026-clickie-4-2-4">25 September 2026 · Clickie 4.2.4</h2>
 <ul>

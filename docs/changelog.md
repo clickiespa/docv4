@@ -1,12 +1,18 @@
 ---
 title: "Cambios del manual"
-version: "v4.2.4"
-last_updated: "2026-11-03"
+version: "v4.2.6"
+last_updated: "2026-11-26"
 owner: "Product"
 status: "stable"
 ---
 
 # Cambios del manual
+
+## 26 de noviembre de 2026 · Gemelos digitales y fórmulas
+
+- **Operaciones en fórmulas:** nueva referencia con las referencias a métricas, operadores, condiciones y funciones que admite una métrica calculada, con ejemplos, los casos en que un punto queda sin datos y qué hacer ante cada mensaje al guardar. [Operaciones en fórmulas](conceptos/formulas.md).
+- **Gemelos digitales:** guía completa para crear, diseñar, vincular a un activo y publicar un gemelo, con cada tipo de superposición, la configuración de variables, el detalle al pulsar y un ejemplo de principio a fin. [Gemelos digitales](modelado/gemelos-digitales.md).
+- **Controles de climatización:** nueva guía para operar uno o varios termostatos desde un gemelo, entender el resultado de cada envío y usar ClickieSmart. [Controles de climatización](modelado/controles-de-climatizacion.md).
 
 ## 3 de noviembre de 2026 · Documentación de la API
 
