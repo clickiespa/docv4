@@ -1,14 +1,14 @@
 ---
 title: "Clickie User Manual"
-version: "v4.2.4"
-last_updated: "2026-11-03"
+version: "v4.2.6"
+last_updated: "2026-11-26"
 owner: "Product"
 status: "stable"
 ---
 
 # Clickie User Manual
 
-Usage documentation for **Clickie v4.2.4**. Search for a task or open the section you need.
+Usage documentation for **Clickie v4.2.6**. Search for a task or open the section you need.
 
 To work with the API, see the [official API documentation](https://docs.api.clickie.io/).
 
@@ -36,6 +36,6 @@ Sign in to [Clickie](https://my.clickie.io/authentication). If you have access t
 
 Visible sections, data and actions depend on your permissions. If a creation or editing option is missing, ask your account administrator to check your access.
 
-## New in 4.2.4
+## New in 4.2.6
 
-[Asset matrix](analisis/matriz-activos.md) · [Shared resources](configuracion/recursos-compartidos.md) · [Account and collaborator management](configuracion/cuenta.md) · [All updates](changelog.md)
+[Digital twins](modelado/gemelos-digitales.md) · [Climate controls](modelado/controles-de-climatizacion.md) · [Formula operations](conceptos/formulas.md) · [All updates](changelog.md)

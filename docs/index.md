@@ -1,14 +1,14 @@
 ---
 title: "Manual de uso de Clickie"
-version: "v4.2.4"
-last_updated: "2026-11-03"
+version: "v4.2.6"
+last_updated: "2026-11-26"
 owner: "Product"
 status: "stable"
 ---
 
 # Manual de uso de Clickie
 
-Documentación de uso de **Clickie v4.2.4**. Busca una tarea o entra en la sección que necesitas.
+Documentación de uso de **Clickie v4.2.6**. Busca una tarea o entra en la sección que necesitas.
 
 Para trabajar con la API, consulta la [documentación oficial de la API](https://docs.api.clickie.io/).
 
@@ -36,6 +36,6 @@ Entra en [Clickie](https://my.clickie.io/authentication) con tu usuario. Si tien
 
 Las secciones, datos y acciones visibles dependen de tus permisos. Si no aparece una opción de creación o edición, pide al administrador de tu cuenta que revise tu acceso.
 
-## Novedades de 4.2.4
+## Novedades de 4.2.6
 
-[Matriz de activos](analisis/matriz-activos.md) · [Recursos compartidos](configuracion/recursos-compartidos.md) · [Gestión de cuenta y colaboradores](configuracion/cuenta.md) · [Todas las novedades](changelog.md)
+[Gemelos digitales](modelado/gemelos-digitales.md) · [Controles de climatización](modelado/controles-de-climatizacion.md) · [Operaciones en fórmulas](conceptos/formulas.md) · [Todas las novedades](changelog.md)
