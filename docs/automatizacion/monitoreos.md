@@ -1,7 +1,7 @@
 ---
 title: "Monitoreos"
-version: "v4.2.3"
-last_updated: "2026-09-14"
+version: "v4.2.7"
+last_updated: "2026-12-02"
 owner: "Product"
 status: "stable"
 ---
@@ -63,7 +63,7 @@ Los campos del formulario cambian según el método. Lee la explicación y el ej
 
 | Control del disparador | Para qué sirve |
 | --- | --- |
-| Tipo | Elegir una comunicación o el reenvío de un evento, según las opciones disponibles. |
+| Tipo | Elegir una comunicación, el reenvío de un evento o una orden a un equipo con [Control de dispositivos](./control-de-dispositivos.md), según las opciones disponibles. |
 | Estados | Elegir los estados que activan el aviso. |
 | Patrón horario | Limitar los avisos a determinados días y horas. |
 | Zona horaria | Interpretar ese horario en la zona de la cuenta o en UTC. |

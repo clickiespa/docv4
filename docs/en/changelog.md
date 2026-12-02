@@ -1,12 +1,16 @@
 ---
 title: "Manual updates"
-version: "v4.2.6"
-last_updated: "2026-11-26"
+version: "v4.2.7"
+last_updated: "2026-12-02"
 owner: "Product"
 status: "stable"
 ---
 
 # Manual updates
+
+## 2 December 2026 · Device control
+
+- **Device control:** new guide to the trigger that sends a command to a Sensibo air conditioner or a gateway when a monitor changes state: its settings, how it retries and examples that cool a room and bring a setpoint back into range. [Device control](automatizacion/control-de-dispositivos.md).
 
 ## 26 November 2026 · Digital twins and formulas
 

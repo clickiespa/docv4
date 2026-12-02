@@ -48,6 +48,7 @@ const LABEL_TRANSLATIONS = {
     'Paneles y reportes': 'Dashboards and reports',
     Automatización: 'Automation',
     Monitoreos: 'Monitoring',
+    'Control de dispositivos': 'Device control',
     Modelado: 'Modeling',
     'Gemelos digitales': 'Digital twins',
     'Variables dinámicas en superposiciones': 'Dynamic overlay variables',

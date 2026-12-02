@@ -1,12 +1,16 @@
 ---
 title: "Cambios del manual"
-version: "v4.2.6"
-last_updated: "2026-11-26"
+version: "v4.2.7"
+last_updated: "2026-12-02"
 owner: "Product"
 status: "stable"
 ---
 
 # Cambios del manual
+
+## 2 de diciembre de 2026 · Control de dispositivos
+
+- **Control de dispositivos:** nueva guía del disparador que envía una orden a un aire Sensibo o a un gateway cuando un monitoreo cambia de estado: sus opciones, cómo reintenta y ejemplos para climatizar una sala y devolver un setpoint a su rango. [Control de dispositivos](automatizacion/control-de-dispositivos.md).
 
 ## 26 de noviembre de 2026 · Gemelos digitales y fórmulas
 

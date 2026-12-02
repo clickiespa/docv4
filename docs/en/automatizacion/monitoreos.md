@@ -1,7 +1,7 @@
 ---
 title: "Monitoring"
-version: "v4.2.3"
-last_updated: "2026-09-14"
+version: "v4.2.7"
+last_updated: "2026-12-02"
 owner: "Product"
 status: "stable"
 ---
@@ -63,7 +63,7 @@ Form fields change with the method. Read the explanation and example shown when 
 
 | Trigger control | Purpose |
 | --- | --- |
-| Type | Choose a communication or event forwarding, from the available options. |
+| Type | Choose a communication, event forwarding or a command to a device with [Device control](./control-de-dispositivos.md), from the available options. |
 | States | Choose which states activate the notification. |
 | Time pattern | Limit notifications to specific days and times. |
 | Time zone | Interpret that schedule in the account's time zone or in UTC. |

@@ -27,6 +27,7 @@ nav:
       - Matriz de activos: analisis/matriz-activos.md
   - Automatización:
       - Monitoreos: automatizacion/monitoreos.md
+      - Control de dispositivos: automatizacion/control-de-dispositivos.md
   - Modelado:
       - Gemelos digitales: modelado/gemelos-digitales.md
       - Variables dinámicas en superposiciones: modelado/variables-dinamicas-en-superposiciones.md

@@ -45,6 +45,7 @@
     <div class="nav-sec">
       <div class="nav-sec-title">Automatización</div>
       <a class="nav-item" href="#es-automatizacion-monitoreos">Monitoreos</a>
+      <a class="nav-item" href="#es-automatizacion-control-de-dispositivos">Control de dispositivos</a>
     </div>
     <div class="nav-sec">
       <div class="nav-sec-title">Modelado</div>
@@ -1233,7 +1234,7 @@
 </thead>
 <tbody><tr>
 <td>Tipo</td>
-<td>Elegir una comunicación o el reenvío de un evento, según las opciones disponibles.</td>
+<td>Elegir una comunicación, el reenvío de un evento o una orden a un equipo con <a href="#es-automatizacion-control-de-dispositivos">Control de dispositivos</a>, según las opciones disponibles.</td>
 </tr>
 <tr>
 <td>Estados</td>
@@ -1263,6 +1264,377 @@
 </div>
 <p>Sin el aviso al inicio del horario, un cambio ocurrido fuera del horario no se envía después por ese motivo. Configura los recordatorios sólo cuando el destinatario necesite seguimiento.</p>
 <p>Consulta también <a href="#es-conceptos-metricas">Métricas</a> y <a href="#es-analisis-visor-datos">Visor de datos</a>.</p>
+</div>
+    </section>
+
+    <section class="section" id="es-automatizacion-control-de-dispositivos" data-group="Automatización" hidden>
+      <div class="sec-header">
+        <div class="sec-label">Automatización</div>
+        <h1 tabindex="-1">Control de dispositivos</h1>
+        <div class="article-version">Clickie v4.2.6</div>
+      </div>
+      <div class="prose"><p>El disparador <strong>Control de dispositivos</strong> envía una orden a un equipo cuando un <a href="#es-automatizacion-monitoreos">monitoreo</a> entra en el estado que elijas. Sirve para automatizar acciones simples, por ejemplo encender el aire acondicionado cuando la temperatura sube y apagarlo cuando vuelve a la normalidad.</p>
+<p>Puede controlar dos tipos de equipo:</p>
+<ul>
+<li><strong>Aires acondicionados Sensibo</strong>: eliges encendido, modo, temperatura y ventilador.</li>
+<li><strong>Gateways</strong>: escribes el registro y el valor que el gateway debe enviar a uno de sus equipos.</li>
+</ul>
+
+<div class="infobox yellow"><p>La orden llega al equipo real sin pedir confirmación. Revisa las reglas del monitoreo antes de habilitar el disparador.</p>
+</div>
+<h2 id="es-automatizacion-control-de-dispositivos-antes-de-empezar">Antes de empezar</h2>
+<ul>
+<li>Necesitas permiso para modificar monitoreos en la cuenta.</li>
+<li>El equipo debe estar registrado en la cuenta. Un Sensibo debe tener en Clickie el mismo identificador que tiene en Sensibo; si no coincide, la orden no lo encuentra.</li>
+<li>Para un gateway necesitas los datos exactos de su configuración: el nombre del equipo, el registro, el tipo de comunicación y el valor. Si no los tienes, pídelos al equipo de Clickie.</li>
+</ul>
+<h2 id="es-automatizacion-control-de-dispositivos-agregar-el-disparador">Agregar el disparador</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Monitoreo</div>
+              <div class="step-text">abre el monitoreo y entra en <strong>Disparadores</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Tipo</div>
+              <div class="step-text">añade un disparador y elige <strong>Control de dispositivos</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Estados</div>
+              <div class="step-text">marca el estado que debe enviar la orden, por ejemplo <strong>ALARMA</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Dispositivo</div>
+              <div class="step-text">busca el equipo por su identificador o por su modelo. Si escribes “Sensibo”, aparecen todos los Sensibo de la cuenta.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Ajustes</div>
+              <div class="step-text">completa los campos que aparecen para ese tipo de equipo.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">6</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Reintentar durante</div>
+              <div class="step-text">elige cuánto tiempo seguir intentando si la orden no llega.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">7</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Guardar</div>
+              <div class="step-text">deja el disparador habilitado para que actúe.</div>
+            </div>
+          </div>
+        </div>
+<p>La lista <strong>Dispositivo</strong> muestra los gateways y los Sensibo de la cuenta, con su identificador y su modelo. Al elegir uno, el formulario muestra sólo los campos de ese tipo de equipo. Si después eliges un equipo de otro tipo, los campos anteriores se vacían.</p>
+<p>El patrón horario, la zona horaria, el aviso al comenzar el horario activo y la repetición funcionan igual que en los demás disparadores. Consulta <strong>Configurar los avisos</strong> en <a href="#es-automatizacion-monitoreos">Monitoreos</a>.</p>
+<p>Los disparadores creados antes con el nombre <strong>Control Gateway</strong> siguen funcionando con sus datos.</p>
+<h2 id="es-automatizacion-control-de-dispositivos-opciones-para-un-sensibo">Opciones para un Sensibo</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Opciones</th>
+<th>Qué hace</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Encendido</td>
+<td>Sin cambios, Encender, Apagar</td>
+<td>Enciende o apaga el aire.</td>
+</tr>
+<tr>
+<td>Modo</td>
+<td>Sin cambios, Frío, Calor, Solo ventilador, Deshumidificar, Automático</td>
+<td>Cambia el modo de funcionamiento.</td>
+</tr>
+<tr>
+<td>Temperatura (°C)</td>
+<td>Un número, por ejemplo 23 o 22,5</td>
+<td>Fija la temperatura objetivo. Déjala vacía para no cambiarla.</td>
+</tr>
+<tr>
+<td>Ventilador</td>
+<td>Sin cambios, Automático, Silencioso, Bajo, Medio bajo, Medio, Medio alto, Alto, Máximo</td>
+<td>Cambia la velocidad del ventilador.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Sólo se envían los ajustes que cambias. Los que dejas en <strong>Sin cambios</strong> quedan como estén en el equipo.</li>
+<li>Cambia al menos un ajuste. Si dejas todos en <strong>Sin cambios</strong>, la orden falla cada vez que el disparador actúa.</li>
+<li>Elige valores que el equipo admita. Si el aire no tiene ese modo, esa velocidad o esa temperatura, rechaza la orden.</li>
+<li>Si al cambiar de modo un ajuste que no tocaste deja de ser válido, por ejemplo la velocidad del ventilador, se ajusta a un valor que el nuevo modo admite.</li>
+</ul>
+<h2 id="es-automatizacion-control-de-dispositivos-opciones-para-un-gateway">Opciones para un gateway</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Qué escribir</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Nombre del dispositivo</td>
+<td>El nombre del equipo dentro de la configuración del gateway.</td>
+</tr>
+<tr>
+<td>Nombre del registro</td>
+<td>El registro que se va a escribir, tal como aparece en esa configuración.</td>
+</tr>
+<tr>
+<td>Tipo de comunicación</td>
+<td>Cómo se comunica el gateway con el equipo, por ejemplo <strong>rtu</strong> o <strong>tcp</strong>.</td>
+</tr>
+<tr>
+<td>Valor a enviar</td>
+<td>El valor que se escribe en el registro, por ejemplo <strong>1</strong> para encender y <strong>0</strong> para apagar.</td>
+</tr>
+</tbody></table>
+</div>
+<p>Los cuatro datos se escriben a mano y deben coincidir exactamente con la configuración del gateway. Clickie no los valida al guardar: si alguno no coincide, el equipo no cambia.</p>
+<h2 id="es-automatizacion-control-de-dispositivos-como-actua">Cómo actúa</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Se dispara</div>
+              <div class="step-text">cuando el monitoreo entra en uno de los <strong>Estados</strong> elegidos, Clickie envía la orden en ese momento. Fuera del patrón horario, el disparador no actúa.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Se repite si lo configuraste</div>
+              <div class="step-text">con <strong>Repetición</strong>, la orden se vuelve a enviar mientras el estado continúa. Repetir la misma orden deja el equipo igual, así que sirve para reponer un ajuste que alguien cambió a mano.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Reintenta si no llega</div>
+              <div class="step-text">si la orden falla, por ejemplo porque el aire está desconectado o el servicio del fabricante no responde, Clickie la reintenta cada minuto y medio, aproximadamente.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Se detiene al vencer el plazo</div>
+              <div class="step-text">cuando termina el tiempo de <strong>Reintentar durante</strong>, Clickie deja de intentarlo y descarta la orden. Una orden vencida nunca se ejecuta tarde.</div>
+            </div>
+          </div>
+        </div>
+<p><strong>Reintentar durante</strong> ofrece 15 minutos (valor por defecto), 30 minutos, 1 hora, 2 horas, 6 horas, 12 horas y 24 horas. El plazo se cuenta desde que el disparador actuó. Usa un plazo corto si la acción sólo sirve en el momento, y uno largo si debe cumplirse aunque el equipo se reconecte más tarde.</p>
+<p>Lo que cuenta como orden cumplida depende del equipo:</p>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Equipo</th>
+<th>Orden cumplida</th>
+<th>Cuándo se reintenta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sensibo</td>
+<td>Sensibo confirmó el cambio.</td>
+<td>El aire está desconectado, Sensibo no responde o rechaza la orden.</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>La orden llegó al gateway. Clickie no comprueba que el equipo haya cambiado.</td>
+<td>Clickie no logró entregar la orden al gateway.</td>
+</tr>
+</tbody></table>
+</div>
+<h2 id="es-automatizacion-control-de-dispositivos-ejemplo-climatizar-la-sala-de-equipos">Ejemplo: climatizar la sala de equipos</h2>
+<p>La <strong>Sala de equipos</strong> tiene un aire Sensibo y un monitoreo <strong>Temperatura alta</strong> que pasa a <strong>ALARMA</strong> sobre 27 °C. Estos valores ilustran la configuración; usa los de tu instalación.</p>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Disparador</th>
+<th>Estados</th>
+<th>Ajustes del Sensibo</th>
+<th>Reintentar durante</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Encender el aire</td>
+<td>ALARMA</td>
+<td>Encendido: Encender · Modo: Frío · Temperatura: 22</td>
+<td>1 hora</td>
+</tr>
+<tr>
+<td>Apagar el aire</td>
+<td>OK</td>
+<td>Encendido: Apagar</td>
+<td>30 minutos</td>
+</tr>
+</tbody></table>
+</div>
+<p>Cuando la temperatura supera el límite, el primer disparador enciende el aire en frío a 22 °C. Si el aire está desconectado, Clickie lo intenta durante una hora. Cuando el monitoreo vuelve a <strong>OK</strong>, el segundo disparador lo apaga.</p>
+<h2 id="es-automatizacion-control-de-dispositivos-ejemplo-devolver-el-setpoint-a-su-rango">Ejemplo: devolver el setpoint a su rango</h2>
+<p>En la <strong>Sala de reuniones</strong> el aire debe programarse entre 22 y 25 °C, pero a veces alguien lo deja en 18 °C. Este monitoreo detecta un setpoint fuera de ese rango y lo devuelve a 24 °C. Estos valores ilustran la configuración; usa los de tu instalación.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Monitoreo</div>
+              <div class="step-text">crea <strong>Setpoint fuera de rango</strong>, con ventana de <strong>15 minutos</strong> y frecuencia de <strong>5 minutos</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Métrica</div>
+              <div class="step-text">en <strong>Reglas</strong>, elige el setpoint del Sensibo. Su nombre termina en <strong>target_temperature</strong>, por ejemplo <strong>Sensibo Sala de reuniones target_temperature</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Condición</div>
+              <div class="step-text">elige <strong>Fuera de rango</strong>, límite inferior <strong>22</strong>, superior <strong>25</strong> y umbral <strong>100 %</strong>. Así, un cambio breve que alguien corrige por su cuenta no dispara la orden.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Disparador</div>
+              <div class="step-text">añade <strong>Control de dispositivos</strong> para el estado <strong>ALARMA</strong>, elige el Sensibo y escribe <strong>24</strong> en <strong>Temperatura (°C)</strong>. Deja <strong>Encendido</strong>, <strong>Modo</strong> y <strong>Ventilador</strong> en <strong>Sin cambios</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Reintentar durante</div>
+              <div class="step-text">elige <strong>30 minutos</strong>, por si el aire está desconectado.</div>
+            </div>
+          </div>
+        </div>
+<p>Cuando el setpoint pasa toda la ventana fuera del rango, el monitoreo cambia a <strong>ALARMA</strong> y el disparador lo devuelve a 24 °C. Como <strong>Encendido</strong> queda en <strong>Sin cambios</strong>, un aire apagado sigue apagado: sólo cambia su temperatura programada.</p>
+<p>El monitoreo ve el nuevo setpoint cuando la integración de Sensibo vuelve a leer el equipo, según su intervalo de lectura, y pasa a <strong>OK</strong> en la evaluación siguiente. Si alguien vuelve a sacarlo del rango, el monitoreo regresa a <strong>ALARMA</strong> y el disparador lo corrige otra vez.</p>
+<p>Con un termostato conectado a un gateway el ejemplo es el mismo, pero el disparador escribe el setpoint en su registro. El valor debe ir en el formato que espera ese registro; si no lo conoces, pídelo al equipo de Clickie.</p>
+<h2 id="es-automatizacion-control-de-dispositivos-si-algo-no-funciona">Si algo no funciona</h2>
+<div class="table-scroll" role="region" aria-label="Tabla de datos" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Qué revisar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>El equipo no aparece en <strong>Dispositivo</strong>.</td>
+<td>Sólo aparecen gateways y Sensibo de la cuenta. Búscalo por su identificador o escribe su modelo, por ejemplo “Sensibo”.</td>
+</tr>
+<tr>
+<td>El Sensibo no cambió.</td>
+<td>Comprueba que esté conectado, que hayas cambiado al menos un ajuste y que el equipo admita los valores elegidos. Si estuvo desconectado más tiempo que el plazo, la orden se descartó.</td>
+</tr>
+<tr>
+<td>El equipo del gateway no cambió.</td>
+<td>Revisa que los cuatro datos coincidan exactamente con la configuración del gateway.</td>
+</tr>
+<tr>
+<td>La orden se envía varias veces.</td>
+<td>Revisa la <strong>Repetición</strong> del disparador.</td>
+</tr>
+<tr>
+<td>La orden no se envió en el horario esperado.</td>
+<td>Revisa el patrón horario y su zona horaria.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -2433,7 +2805,11 @@
         <h1 tabindex="-1">Cambios del manual</h1>
         <div class="article-version">Clickie v4.2.6</div>
       </div>
-      <div class="prose"><h2 id="es-changelog-26-de-noviembre-de-2026-gemelos-digitales-y-formulas">26 de noviembre de 2026 · Gemelos digitales y fórmulas</h2>
+      <div class="prose"><h2 id="es-changelog-2-de-diciembre-de-2026-control-de-dispositivos">2 de diciembre de 2026 · Control de dispositivos</h2>
+<ul>
+<li><strong>Control de dispositivos:</strong> nueva guía del disparador que envía una orden a un aire Sensibo o a un gateway cuando un monitoreo cambia de estado: sus opciones, cómo reintenta y ejemplos para climatizar una sala y devolver un setpoint a su rango. <a href="#es-automatizacion-control-de-dispositivos">Control de dispositivos</a>.</li>
+</ul>
+<h2 id="es-changelog-26-de-noviembre-de-2026-gemelos-digitales-y-formulas">26 de noviembre de 2026 · Gemelos digitales y fórmulas</h2>
 <ul>
 <li><strong>Operaciones en fórmulas:</strong> nueva referencia con las referencias a métricas, operadores, condiciones y funciones que admite una métrica calculada, con ejemplos, los casos en que un punto queda sin datos y qué hacer ante cada mensaje al guardar. <a href="#es-conceptos-formulas">Operaciones en fórmulas</a>.</li>
 <li><strong>Gemelos digitales:</strong> guía completa para crear, diseñar, vincular a un activo y publicar un gemelo, con cada tipo de superposición, la configuración de variables, el detalle al pulsar y un ejemplo de principio a fin. <a href="#es-modelado-gemelos-digitales">Gemelos digitales</a>.</li>
@@ -2513,6 +2889,7 @@
     <div class="nav-sec">
       <div class="nav-sec-title">Automation</div>
       <a class="nav-item" href="#en-automatizacion-monitoreos">Monitoring</a>
+      <a class="nav-item" href="#en-automatizacion-control-de-dispositivos">Device control</a>
     </div>
     <div class="nav-sec">
       <div class="nav-sec-title">Modeling</div>
@@ -3701,7 +4078,7 @@
 </thead>
 <tbody><tr>
 <td>Type</td>
-<td>Choose a communication or event forwarding, from the available options.</td>
+<td>Choose a communication, event forwarding or a command to a device with <a href="#en-automatizacion-control-de-dispositivos">Device control</a>, from the available options.</td>
 </tr>
 <tr>
 <td>States</td>
@@ -3731,6 +4108,377 @@
 </div>
 <p>Without the start-of-window notification, a change outside the schedule is not sent later for that reason. Configure reminders only when the recipient needs follow-up.</p>
 <p>See also <a href="#en-conceptos-metricas">Metrics</a> and <a href="#en-analisis-visor-datos">Data viewer</a>.</p>
+</div>
+    </section>
+
+    <section class="section" id="en-automatizacion-control-de-dispositivos" data-group="Automation" hidden>
+      <div class="sec-header">
+        <div class="sec-label">Automation</div>
+        <h1 tabindex="-1">Device control</h1>
+        <div class="article-version">Clickie v4.2.6</div>
+      </div>
+      <div class="prose"><p>The <strong>Control de dispositivos</strong> (device control) trigger sends a command to a device when a <a href="#en-automatizacion-monitoreos">monitor</a> enters the state you choose. Use it to automate simple actions, for example turning the air conditioner on when the temperature rises and off when it returns to normal.</p>
+<p>It can control two kinds of equipment:</p>
+<ul>
+<li><strong>Sensibo air conditioners</strong>: you choose power, mode, temperature and fan.</li>
+<li><strong>Gateways</strong>: you type the register and the value the gateway must send to one of its devices.</li>
+</ul>
+
+<div class="infobox yellow"><p>The command reaches the real device without asking for confirmation. Review the monitor&#39;s rules before you enable the trigger.</p>
+</div>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-before-you-start"></span><h2 id="en-automatizacion-control-de-dispositivos-antes-de-empezar">Before you start</h2>
+<ul>
+<li>You need permission to modify monitors in the account.</li>
+<li>The device must be registered in the account. A Sensibo must have the same identifier in Clickie as in Sensibo; if they differ, the command cannot find it.</li>
+<li>For a gateway you need the exact data of its configuration: the device name, the register, the communication type and the value. If you do not have them, ask the Clickie team.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-add-the-trigger"></span><h2 id="en-automatizacion-control-de-dispositivos-agregar-el-disparador">Add the trigger</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Monitor</div>
+              <div class="step-text">open the monitor and go to <strong>Triggers</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Type</div>
+              <div class="step-text">add a trigger and choose <strong>Control de dispositivos</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">States</div>
+              <div class="step-text">select the state that must send the command, for example <strong>ALARM</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Device</div>
+              <div class="step-text">search for the device by its identifier or its model. Typing “Sensibo” lists every Sensibo in the account.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Settings</div>
+              <div class="step-text">fill in the fields shown for that kind of device.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">6</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Retry for</div>
+              <div class="step-text">choose how long to keep trying if the command does not get through.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">7</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Save</div>
+              <div class="step-text">leave the trigger enabled so it acts.</div>
+            </div>
+          </div>
+        </div>
+<p>The <strong>Device</strong> list shows the account&#39;s gateways and Sensibo units, with their identifier and model. When you pick one, the form shows only the fields for that kind of device. If you then pick a device of the other kind, the previous fields are cleared.</p>
+<p>The time pattern, time zone, start-of-window notification and repeat work as in any other trigger. See <strong>Configure notifications</strong> in <a href="#en-automatizacion-monitoreos">Monitoring</a>.</p>
+<p>Triggers created earlier under the name <strong>Control Gateway</strong> keep working with their data.</p>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-sensibo-settings"></span><h2 id="en-automatizacion-control-de-dispositivos-opciones-para-un-sensibo">Sensibo settings</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Options</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Power</td>
+<td>No change, Turn on, Turn off</td>
+<td>Turns the air conditioner on or off.</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>No change, Cool, Heat, Fan only, Dry, Auto</td>
+<td>Changes the operating mode.</td>
+</tr>
+<tr>
+<td>Temperature (°C)</td>
+<td>A number, for example 23 or 22.5</td>
+<td>Sets the target temperature. Leave it empty to keep it as is.</td>
+</tr>
+<tr>
+<td>Fan</td>
+<td>No change, Auto, Quiet, Low, Medium low, Medium, Medium high, High, Maximum</td>
+<td>Changes the fan speed.</td>
+</tr>
+</tbody></table>
+</div>
+<ul>
+<li>Only the settings you change are sent. Those left at <strong>No change</strong> stay as they are on the device.</li>
+<li>Change at least one setting. If every setting is left at <strong>No change</strong>, the command fails each time the trigger acts.</li>
+<li>Choose values the device supports. If the air conditioner does not have that mode, fan speed or temperature, it rejects the command.</li>
+<li>If a mode change makes a setting you did not touch invalid, for example the fan speed, it is adjusted to a value the new mode supports.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-gateway-settings"></span><h2 id="en-automatizacion-control-de-dispositivos-opciones-para-un-gateway">Gateway settings</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to type</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Device name</td>
+<td>The device&#39;s name in the gateway configuration.</td>
+</tr>
+<tr>
+<td>Register name</td>
+<td>The register to write, exactly as it appears in that configuration.</td>
+</tr>
+<tr>
+<td>Communication type</td>
+<td>How the gateway talks to the device, for example <strong>rtu</strong> or <strong>tcp</strong>.</td>
+</tr>
+<tr>
+<td>Value to send</td>
+<td>The value written to the register, for example <strong>1</strong> to turn on and <strong>0</strong> to turn off.</td>
+</tr>
+</tbody></table>
+</div>
+<p>The four values are typed by hand and must match the gateway configuration exactly. Clickie does not check them when you save: if one does not match, the device does not change.</p>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-how-it-acts"></span><h2 id="en-automatizacion-control-de-dispositivos-como-actua">How it acts</h2>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">It fires</div>
+              <div class="step-text">when the monitor enters one of the selected <strong>States</strong>, Clickie sends the command right away. Outside the time pattern, the trigger does not act.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">It repeats if you set it up</div>
+              <div class="step-text">with <strong>Repeat</strong>, the command is sent again while the state continues. Repeating the same command leaves the device unchanged, so it can restore a setting someone changed by hand.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">It retries if the command does not get through</div>
+              <div class="step-text">if the command fails, for example because the air conditioner is offline or the vendor&#39;s service does not answer, Clickie retries about every minute and a half.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">It stops when the period ends</div>
+              <div class="step-text">when the <strong>Retry for</strong> period is over, Clickie stops trying and discards the command. An expired command is never run late.</div>
+            </div>
+          </div>
+        </div>
+<p><strong>Retry for</strong> offers 15 minutes (the default), 30 minutes, 1 hour, 2 hours, 6 hours, 12 hours and 24 hours. The period starts when the trigger acted. Use a short period if the action is only useful at that moment, and a long one if it must happen even when the device reconnects later.</p>
+<p>What counts as a completed command depends on the device:</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Completed command</th>
+<th>When it is retried</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sensibo</td>
+<td>Sensibo confirmed the change.</td>
+<td>The air conditioner is offline, or Sensibo does not answer or rejects the command.</td>
+</tr>
+<tr>
+<td>Gateway</td>
+<td>The command reached the gateway. Clickie does not check that the device changed.</td>
+<td>Clickie could not deliver the command to the gateway.</td>
+</tr>
+</tbody></table>
+</div>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-example-cooling-the-equipment-room"></span><h2 id="en-automatizacion-control-de-dispositivos-ejemplo-climatizar-la-sala-de-equipos">Example: cooling the equipment room</h2>
+<p>The <strong>Equipment room</strong> has a Sensibo air conditioner and a <strong>High temperature</strong> monitor that goes to <strong>ALARM</strong> above 27 °C. These values illustrate the setup; use the ones for your site.</p>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>States</th>
+<th>Sensibo settings</th>
+<th>Retry for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Turn the air conditioner on</td>
+<td>ALARM</td>
+<td>Power: Turn on · Mode: Cool · Temperature: 22</td>
+<td>1 hour</td>
+</tr>
+<tr>
+<td>Turn the air conditioner off</td>
+<td>OK</td>
+<td>Power: Turn off</td>
+<td>30 minutes</td>
+</tr>
+</tbody></table>
+</div>
+<p>When the temperature goes over the limit, the first trigger turns the air conditioner on in cool mode at 22 °C. If it is offline, Clickie keeps trying for an hour. When the monitor returns to <strong>OK</strong>, the second trigger turns it off.</p>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-example-bringing-the-setpoint-back-into-range"></span><h2 id="en-automatizacion-control-de-dispositivos-ejemplo-devolver-el-setpoint-a-su-rango">Example: bringing the setpoint back into range</h2>
+<p>In the <strong>Meeting room</strong> the air conditioner must be set between 22 and 25 °C, but sometimes someone leaves it at 18 °C. This monitor detects a setpoint outside that range and sets it back to 24 °C. These values illustrate the setup; use the ones for your site.</p>
+
+<div class="steps">
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">1</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Monitor</div>
+              <div class="step-text">create <strong>Setpoint out of range</strong>, with a <strong>15 minute</strong> window and a <strong>5 minute</strong> frequency.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">2</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Metric</div>
+              <div class="step-text">in <strong>Rules</strong>, choose the Sensibo&#39;s setpoint. Its name ends in <strong>target_temperature</strong>, for example <strong>Sensibo Sala de reuniones target_temperature</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">3</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Condition</div>
+              <div class="step-text">choose <strong>Out of range</strong>, lower limit <strong>22</strong>, upper limit <strong>25</strong> and threshold <strong>100 %</strong>. This way, a brief change that someone undoes on their own does not trigger the command.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">4</div>
+              <div class="step-line"></div>
+            </div>
+            <div class="step-body">
+              <div class="step-title">Trigger</div>
+              <div class="step-text">add <strong>Control de dispositivos</strong> for the <strong>ALARM</strong> state, choose the Sensibo and type <strong>24</strong> in <strong>Temperature (°C)</strong>. Leave <strong>Power</strong>, <strong>Mode</strong> and <strong>Fan</strong> at <strong>No change</strong>.</div>
+            </div>
+          </div>
+
+
+          <div class="step">
+            <div class="step-left">
+              <div class="step-num">5</div>
+
+            </div>
+            <div class="step-body">
+              <div class="step-title">Retry for</div>
+              <div class="step-text">choose <strong>30 minutes</strong>, in case the air conditioner is offline.</div>
+            </div>
+          </div>
+        </div>
+<p>When the setpoint stays outside the range for the whole window, the monitor changes to <strong>ALARM</strong> and the trigger sets it back to 24 °C. Because <strong>Power</strong> stays at <strong>No change</strong>, an air conditioner that is off stays off: only its set temperature changes.</p>
+<p>The monitor sees the new setpoint when the Sensibo integration reads the device again, according to its reading interval, and returns to <strong>OK</strong> at the next evaluation. If someone takes it out of range again, the monitor goes back to <strong>ALARM</strong> and the trigger corrects it again.</p>
+<p>With a thermostat connected to a gateway the example is the same, but the trigger writes the setpoint to its register. The value must be in the format that register expects; if you do not know it, ask the Clickie team.</p>
+<span class="heading-anchor-alias" id="en-automatizacion-control-de-dispositivos-troubleshooting"></span><h2 id="en-automatizacion-control-de-dispositivos-si-algo-no-funciona">Troubleshooting</h2>
+<div class="table-scroll" role="region" aria-label="Data table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The device is not in the <strong>Device</strong> list.</td>
+<td>Only the account&#39;s gateways and Sensibo units are listed. Search by its identifier or type its model, for example “Sensibo”.</td>
+</tr>
+<tr>
+<td>The Sensibo did not change.</td>
+<td>Check that it is online, that you changed at least one setting and that the device supports the chosen values. If it was offline for longer than the period, the command was discarded.</td>
+</tr>
+<tr>
+<td>The gateway&#39;s device did not change.</td>
+<td>Check that the four values match the gateway configuration exactly.</td>
+</tr>
+<tr>
+<td>The command is sent several times.</td>
+<td>Check the trigger&#39;s <strong>Repeat</strong> setting.</td>
+</tr>
+<tr>
+<td>The command was not sent at the expected time.</td>
+<td>Check the time pattern and its time zone.</td>
+</tr>
+</tbody></table>
+</div>
 </div>
     </section>
 
@@ -4901,7 +5649,11 @@
         <h1 tabindex="-1">Manual updates</h1>
         <div class="article-version">Clickie v4.2.6</div>
       </div>
-      <div class="prose"><span class="heading-anchor-alias" id="en-changelog-26-november-2026-digital-twins-and-formulas"></span><h2 id="en-changelog-26-de-noviembre-de-2026-gemelos-digitales-y-formulas">26 November 2026 · Digital twins and formulas</h2>
+      <div class="prose"><span class="heading-anchor-alias" id="en-changelog-2-december-2026-device-control"></span><h2 id="en-changelog-2-de-diciembre-de-2026-control-de-dispositivos">2 December 2026 · Device control</h2>
+<ul>
+<li><strong>Device control:</strong> new guide to the trigger that sends a command to a Sensibo air conditioner or a gateway when a monitor changes state: its settings, how it retries and examples that cool a room and bring a setpoint back into range. <a href="#en-automatizacion-control-de-dispositivos">Device control</a>.</li>
+</ul>
+<span class="heading-anchor-alias" id="en-changelog-26-november-2026-digital-twins-and-formulas"></span><h2 id="en-changelog-26-de-noviembre-de-2026-gemelos-digitales-y-formulas">26 November 2026 · Digital twins and formulas</h2>
 <ul>
 <li><strong>Formula operations:</strong> new reference of the metric references, operators, conditions and functions a calculated metric accepts, with examples, when a point has no data and what to do about each save message. <a href="#en-conceptos-formulas">Formula operations</a>.</li>
 <li><strong>Digital twins:</strong> full guide to create, design, link to an asset and publish a twin, with every overlay type, variable settings, click details and an end-to-end example. <a href="#en-modelado-gemelos-digitales">Digital twins</a>.</li>
